@@ -1,0 +1,21 @@
+def feature_offset(fun_pose,fun_offset,fun_plane=p[0,0,0,0,0,0]):
+  fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+  fun_offrot = rotvec2rpy([fun_p_feature[3],fun_p_feature[4],fun_p_feature[5]])
+  fun_offset = p[fun_offset[0],fun_offset[1],fun_offset[2],fun_offrot[0]+fun_offset[3],fun_offrot[1]+fun_offset[4],fun_offrot[2]+fun_offset[5]]
+  fun_offset_p = p[fun_offset[0],fun_offset[1],fun_offset[2],0,0,0]
+  fun_offrpy_rot = rpy2rotvec([fun_offset[3],fun_offset[4],fun_offset[5]])
+  fun_offset_rot = p[0,0,0,fun_offrpy_rot[0],fun_offrpy_rot[1],fun_offrpy_rot[2]]
+  fun_cal_p = pose_trans(fun_plane,pose_trans(fun_offset_p,fun_p_feature))
+  fun_cal_rot = pose_trans(fun_plane,fun_offset_rot)
+  result_cal = p[fun_cal_p[0],fun_cal_p[1],fun_cal_p[2],fun_cal_rot[3],fun_cal_rot[4],fun_cal_rot[5]]
+  return result_cal
+end
+
+## same as changing feature in Move command
+## Set offset into Plane and move position by it 
+def plane_offset(fun_pose,p_offset,fun_plane=p[0,0,0,0,0,0]):
+  fun_p_feature = pose_trans ( pose_inv (fun_plane), fun_pose)
+  fun_plane = pose_trans(fun_plane,p[p_offset[0],p_offset[1],p_offset[2],0,0,0])
+  fun_p_result = pose_trans(pose_trans(fun_plane,p[0,0,0,p_offset[3],p_offset[4],p_offset[5]]),fun_p_feature)
+  return fun_p_result
+end

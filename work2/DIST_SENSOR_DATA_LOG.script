@@ -1,0 +1,32 @@
+# 1. 현재 로봇 포즈 및 좌표 계산 (mm 단위)
+current_p = get_actual_tcp_pose()
+pos_x = current_p[0] * 1000
+pos_y = current_p[1] * 1000
+
+# 2. 아날로그 0번 전압 읽기 및 NaN/범위 검증
+v_raw = get_analog_in(0)
+
+# 전압값이 NaN이거나 범위를 벗어날 경우를 위한 처리
+if (v_raw != v_raw): 
+    v_in = 0.0 
+elif (v_raw > 10.0): 
+    v_in = 10.0 
+elif (v_raw < 0.0): 
+    v_in = 0.0 
+else:
+    v_in = v_raw
+end
+
+# 3. 거리 계산 (0V=40mm, 10V=200mm)
+calc_h = (v_in * 16.0) + 40.0
+
+# 4. 모든 정보를 하나의 문자열로 합치기 (to_str 사용)
+# 형식: [Name] X:00 Y:00 Volt:0.0V Height:00mm
+msg = "ID:" + to_str(chk_p) 
+msg = msg + " X:" + to_str(pos_x) 
+msg = msg + " Y:" + to_str(pos_y) 
+msg = msg + " Volt:" + to_str(v_in) + "V"
+msg = msg + " H:" + to_str(calc_h) + "mm"
+
+# 5. 최종 로그 출력
+textmsg("SCAN_DATA: ", msg)

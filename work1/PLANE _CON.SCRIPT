@@ -1,0 +1,27 @@
+calculate_feature()
+          
+          # 1. 현재 설정된 PLANE_INIT 평면의 원래 위치 정보를 변수에 담습니다.
+          # (사용자가 설치 탭에서 수동으로 맞춘 안전한 위치 기준)
+          #current_spk = PLANE_INIT
+          #local spk1 = rpy2rotvec([(RESULT_FEATURE[3]), (RESULT_FEATURE[4]), (RESULT_FEATURE[5])])  
+          
+          # 2. 기울기(RX, RY)만 RESULT_FEATURE에서 가져와서 다시 조합합니다.
+          # RESULT_FEATURE[3]은 RX, [4]는 RY입니다.
+          # PLANE_INIT = p[current_spk[0], current_spk[1], current_spk[2], RESULT_FEATURE[3], RESULT_FEATURE[4], RESULT_FEATURE[5]]
+
+
+          local cx = (lp1_p[0] + lp2_p[0] + lp3_p[0] + lp4_p[0]) / 4.0
+          local cy = (lp1_p[1] + lp2_p[1] + lp3_p[1] + lp4_p[1]) / 4.0
+          local crx = (lp1_p[3] + lp2_p[3] + lp3_p[3] + lp4_p[3]) / 4.0
+          local cry = (lp1_p[4] + lp2_p[4] + lp3_p[4] + lp4_p[4]) / 4.0
+          local crz = (lp1_p[5] + lp2_p[5] + lp3_p[5] + lp4_p[5]) / 4.0
+                  
+          local origin_spk = p[cx,cy,0,crx,cry,crz]
+          global INV_ORIGIN = pose_inv(origin_spk)
+
+          #local spk1 = rpy2rotvec([(RESULT_FEATURE[3]), (RESULT_FEATURE[4]), (RESULT_FEATURE[5])])  
+          
+          # 2. 기울기(RX, RY)만 RESULT_FEATURE에서 가져와서 다시 조합합니다.
+          # RESULT_FEATURE[3]은 RX, [4]는 RY입니다.
+          #global PLANE_INIT = p[cx, cy, 0, RESULT_FEATURE[3], RESULT_FEATURE[4], RESULT_FEATURE[5]]
+          global PLANE_INIT = p[0, 0, 0, RESULT_FEATURE[3], RESULT_FEATURE[4], RESULT_FEATURE[5]]

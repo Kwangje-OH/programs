@@ -1,0 +1,2510 @@
+def P20260420_points_all_rev3_ctc_octaside_test():
+  global _hidden_verificationVariable=0
+  tool_wrench_limit_disable()
+  set_tcp(p[0.0,-0.1425,0.0095,0.0,0.0,0.0])
+  set_safety_mode_transition_hardness(1)
+  set_standard_analog_input_domain(0, 1)
+  set_standard_analog_input_domain(1, 1)
+  set_tool_analog_input_domain(0, 1)
+  set_tool_analog_input_domain(1, 1)
+  set_analog_outputdomain(0, 1)
+  set_analog_outputdomain(1, 1)
+  set_input_actions_to_default()
+  set_tool_communication(False, 115200, 0, 1, 1.5, 3.5)
+  set_tool_output_mode(0)
+  set_tool_digital_output_mode(0, 1)
+  set_tool_digital_output_mode(1, 1)
+  set_tool_voltage(0)
+  motion_version_set(2)
+  set_gravity([0.0, 0.0, 9.82])
+  set_target_payload(1.510000, [-0.006000, -0.074000, 0.001000], [0.003059, 0.003059, 0.003059, 0.000000, 0.000000, 0.000000])
+  global v_in=5.6561
+  global measured_height=0
+  global i=6
+  global pts_list=0
+  global SPK=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  global calcul_plane=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  global tm3d_plane_new=p[0.0,0.0,0.0,0.0,0.0,0.0]
+  # begin: URCap Installation Node
+  #   Source: UR Connect, 2.1.6, Universal Robots
+  #   Type: UR Connect
+  myurRPC = rpc_factory("xmlrpc","http://127.0.0.1:40474")
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: SensoPart VISOR Robotic, 2.0.5, SensoPart Industriesensorik GmbH
+  #   Type: VISOR Robotic
+  visor_xml_rpc_client = rpc_factory("xmlrpc", "http://127.0.0.1:" + to_str(41581) + "/RPC2\")
+  
+  #######################################
+  # Settings
+  visor__errInterrupt = True
+  visor__debugLvl = 1
+  
+  #######################################
+  # Variables
+  visor__varSendReqOk = [False,False,False,False,False,False,False,False]
+  visor__varRespOk = [False,False,False,False,False,False,False,False]
+  visor__partsFound = [0,0,0,0,0,0,0,0]
+  visor__objPos_1 = [ p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0] ]
+  visor__objPos_2 = [ p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0] ]
+  visor__objPos_3 = [ p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0] ]
+  visor__objPos_4 = [ p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0] ]
+  visor__objPos_5 = [ p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0] ]
+  visor__objPos_6 = [ p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0] ]
+  visor__objPos_7 = [ p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0] ]
+  visor__objPos_8 = [ p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0], p[0,0,0,0,0,0] ]
+  visor__easyPickNodeId = ""
+  visor__easyPickDeviceId = 0
+  
+  #######################################
+  # Public functions
+  def visor_isSendReqOk(device_id):
+    visor__checkDeviceId(device_id)
+    return visor__varSendReqOk[device_id - 1]
+  end
+  
+  def visor_isResponseOk(device_id):
+    visor__checkDeviceId(device_id)
+    return visor__varRespOk[device_id - 1]
+  end
+  
+  def visor_getResponse(device_id):
+    visor__checkDeviceId(device_id)
+    return visor_xml_rpc_client.Update.getResponse(device_id - 1)
+  end
+  
+  def visor_terminal(device_id, request, opt_timeout = 3000):
+    visor__checkDeviceId(device_id)
+    while (not visor__sendRequest(device_id - 1, opt_timeout, request)):
+      if visor__popup("Send terminal request failed"):
+        return None
+      end
+    end
+  end
+  
+  def visor_changeJob(device_id, jobName, opt_timeout = 3000):
+    visor__checkDeviceId(device_id)
+    visor__sendReqWaitSuccess(device_id - 1, opt_timeout, "CJN1" + visor__valToStr(str_len(jobName), 3) + jobName, "Send change job request failed","Change job failed")
+  end
+  
+  def visor_trigger(device_id, opt_timeout = 3000, opt_setup = "fix"):
+    visor__checkDeviceId(device_id)
+  
+    # Reset variables
+    visor__partsFound[device_id -1] = 0
+  
+    # Execute trigger
+    if (opt_setup =="arm"):
+      visor__sendReqWaitSuccess(device_id - 1, opt_timeout, "TRR100" + visor__poseToVisorStr(get_actual_tcp_pose()), "Send trigger failed","Trigger not successful")
+    else:
+      visor__sendReqWaitSuccess(device_id - 1, opt_timeout, "TRX00", "Send trigger failed","Trigger not successful")
+    end
+  
+    # Send and response ok?
+    if (not (visor__varSendReqOk[device_id - 1] and visor__varRespOk[device_id - 1])):
+      visor__logMsg("VISOR, send trigger failed or fail response", True)
+      visor__popup("Send trigger failed or fail response<br>Perhaps the connection was interrupted or the VISOR was not ready")
+      return None
+    end
+  
+    # Parse trigger response
+    if (not visor_xml_rpc_client.Update.parseTriggerResult(device_id - 1)):
+      visor__logMsg("VISOR, unable to parse trigger result, maybe wrong format", True)
+      visor__popup("Incorrect Trigger Response<br>Did you configure the telegram for the used detector in SensoConfig correctly?")
+      return None
+    end
+    visor__partsFound[device_id - 1] = visor_xml_rpc_client.Update.getTriggerPartsFound(device_id - 1)
+    local i = 0
+    while (i < visor__partsFound[device_id - 1]):
+      visor__setObjPos(device_id, visor_xml_rpc_client.Update.getTriggerObjPos(device_id - 1, i), i)
+      i = i + 1
+    end
+  end
+  
+  def visor_partsFound(device_id):
+    visor__checkDeviceId(device_id)
+    return visor__partsFound[device_id - 1]
+  end
+  
+  def visor_resetResult(device_id):
+    visor__checkDeviceId(device_id)
+    visor__partsFound[device_id -1] = 0
+  end
+  
+  def visor_getObjPos(device_id, idx):
+    visor__checkDeviceId(device_id)
+    visor__checkResultIdx(idx)
+    return visor__getObjPos(device_id, idx)
+  end
+  
+  def visor_getPose2d(device_id, idx, opt_refPose=p[0,0,0,0,0,0]):
+    visor__checkDeviceId(device_id)
+    visor__checkResultIdx(idx)
+    local objPos = visor__getObjPos(device_id, idx)
+    local refPose = pose_trans(opt_refPose, p[0,0,0,0,0,d2r(objPos[5])])
+    return p[objPos[0] / 1000, objPos[1] / 1000, refPose[2], refPose[3], refPose[4], refPose[5]]
+  end
+  
+  def visor_getPose3d(device_id, idx):
+    visor__checkDeviceId(device_id)
+    visor__checkResultIdx(idx)
+    local objPos = visor__getObjPos(device_id, idx)
+    local angles = rpy2rotvec([d2r(objPos[3]), d2r(objPos[4]), d2r(objPos[5])])
+    return p[objPos[0] / 1000, objPos[1] / 1000, objPos[2] / 1000, angles[0], angles[1], angles[2]]
+  end
+  
+  def visor_getAdditionalData(device_id, opt_idx=999):
+    visor__checkDeviceId(device_id)
+    return visor_xml_rpc_client.Update.getTriggerAdditionalData(device_id - 1, opt_idx)
+  end
+  
+  def visor_getCalibSetImgPose(setNo):
+    return visor_xml_rpc_client.Update.getCalibSetImagePose(setNo)
+  end
+  
+  def visor_easyPickUpdate(device_id, param, value):
+    visor__checkDeviceId(device_id)
+    return visor_xml_rpc_client.Update.setEasyPickUpdate(device_id - 1, param, to_str(value))
+  end
+  
+  def visor_activateOffset(device_id, detector_no, offset_mode, opt_timeout = 3000):
+    visor__checkDeviceId(device_id)
+  
+    # Check detector number
+    if (detector_no < 0) or (detector_no > 999):
+      visor__logMsg("VISOR, invalid detector no: " + to_str(detector_no), True)
+      visor__popup("Invalid detector no")
+      halt
+    end
+  
+    # Check offset_mode
+    if (offset_mode != 0) and (offset_mode != 3):
+      visor__logMsg("VISOR, invalid offset mode: " + to_str(offset_mode), True)
+      visor__popup("Invalid offset mode")
+      halt
+    end
+  
+    # Send request
+    local spp_request = "SPP" + visor__valToStr(detector_no, 3) + "030" + "00001" + to_str(offset_mode)
+    visor__sendReqWaitSuccess(device_id - 1, opt_timeout, spp_request, "Activate offset failed", "Activate offset failed")
+  
+    return visor__varRespOk[device_id - 1]
+  end
+  
+  def visor_teachOffset(device_id, detector_no, offset_pose, opt_timeout = 3000):
+    visor__checkDeviceId(device_id)
+  
+    # Check detector number
+    if (detector_no < 0) or (detector_no > 999):
+      visor__logMsg("VISOR, invalid detector no: " + to_str(detector_no), True)
+      visor__popup("Invalid detector nr")
+      halt
+    end
+  
+    # Send request
+    local spp_request = "SPP" + visor__valToStr(detector_no, 3) + "035" + "00048" + visor__poseToVisorStr(offset_pose)
+    visor__sendReqWaitSuccess(device_id - 1, opt_timeout, spp_request, "Teach offset failed", "Teach offset failed")
+  
+    return visor__varRespOk[device_id - 1]
+  end
+  
+  def visor_calcCenter3d(device_id, visor1_pose, visor2_pose, opt_timeout = 3000):
+  	visor__checkDeviceId(device_id)
+  
+  	local rf_mf_pose = p[0,0,0,0,0,0]
+  	local mid_pose = p[0,0,0,0,0,0]
+  
+  	# get rm_mf
+  	visor__sendReqWaitSuccess(device_id - 1, opt_timeout, "CGP1015", "Calculate center 3D not successful" , "Calculate center 3D not successful")
+      local response = visor_xml_rpc_client.Update.getResponse(device_id - 1)
+      if (visor__varSendReqOk[device_id - 1] and visor__varRespOk[device_id - 1]):
+        local loopIdx = 0
+        while (loopIdx < 6):
+          rf_mf_pose[loopIdx] = to_num(str_sub(response,18+(loopIdx*8),8))/1000
+          if (loopIdx > 2) and (loopIdx < 6):
+            rf_mf_pose[loopIdx] = d2r(rf_mf_pose[loopIdx])
+          end
+          loopIdx = loopIdx + 1
+        end
+      end
+      local axis_angle = rpy2rotvec([(rf_mf_pose[3]),(rf_mf_pose[4]),(rf_mf_pose[5])])
+  	rf_mf_pose[3] = axis_angle[0]
+  	rf_mf_pose[4] = axis_angle[1]
+  	rf_mf_pose[5] = axis_angle[2]
+  
+  	# invert rf_mf_pose
+      local rm_mf_pose_inverse = pose_inv(rf_mf_pose)
+  
+      # transform visor poses to measurement frame
+      local visor1_pose_trans = pose_trans(rm_mf_pose_inverse, visor1_pose)
+      local visor2_pose_trans = pose_trans(rm_mf_pose_inverse, visor2_pose)
+  
+      # calculate angle in measurement frame
+      local dx = (visor2_pose_trans[0]-visor1_pose_trans[0])
+      local dy = (visor2_pose_trans[1]-visor1_pose_trans[1])
+      mid_pose[5] = atan(dy/dx)
+      axis_angle = rpy2rotvec([(mid_pose[3]),(mid_pose[4]),(mid_pose[5])])
+      mid_pose[3] = axis_angle[0]
+  	mid_pose[4] = axis_angle[1]
+  	mid_pose[5] = axis_angle[2]
+  
+      # transform back to robot frame
+      mid_pose = pose_trans(rf_mf_pose, mid_pose)
+  
+      # center of x, y, z
+      mid_pose[0] = (visor1_pose[0]+visor2_pose[0])/2
+      mid_pose[1] = (visor1_pose[1]+visor2_pose[1])/2
+      mid_pose[2] = (visor1_pose[2]+visor2_pose[2])/2
+  
+  	return mid_pose
+  end
+  
+  def visor_easyPickCheckIdent(node_id, device_id):
+    return (visor__easyPickNodeId == node_id) and (visor__easyPickDeviceId == device_id)
+  end
+  
+  def visor_easyPickSetIdent(node_id, device_id):
+    visor__easyPickNodeId = node_id
+    visor__easyPickDeviceId = device_id
+  end
+  
+  #######################################
+  # Private functions
+  def visor__checkDeviceId(device_id):
+    if (device_id < 1) or (device_id > 8):
+      visor__logMsg("VISOR, invalid device id: " + to_str(device_id), True)
+      visor__popup("Invalid device id")
+      halt
+    end
+  end
+  
+  def visor__checkResultIdx(idx):
+    if (idx < 0) or (idx > 9):
+      visor__logMsg("VISOR, invalid result index: " + to_str(idx), True)
+      visor__popup("Invalid result index")
+      halt
+    end
+  end
+  
+  def visor__logMsg(message, important=False):
+    if (visor__debugLvl == 2) or important:
+      textmsg(message)
+    end
+  end
+  
+  def visor__popup(message, warn=False, err=True):
+    if visor__errInterrupt:
+      popup(message, title="VISOR", warning=warn, error=err, blocking=True)
+    end
+    return (not visor__errInterrupt)
+  end
+  
+  def visor__sendReqWaitSuccess(device_id, timeout, request, msgSendErr, msgRespErr):
+    while True:
+      if visor__sendRequest(device_id, timeout, request):
+        if visor__varRespOk[device_id]:
+          return None
+        else:
+          if visor__popup(msgRespErr, True, False):
+            return None
+          end
+        end
+      else:
+        if visor__popup(msgSendErr):
+          return None
+        end
+      end
+    end
+  end
+  
+  def visor__sendRequest(device_id, timeout, request):
+    visor__logMsg("VISOR, send_request: " + request)
+    visor__varSendReqOk[device_id] = visor_xml_rpc_client.Update.sendRequest(device_id, timeout, request)
+    visor__varRespOk[device_id] = visor_xml_rpc_client.Update.isResponseOk(device_id)
+    local response = visor_xml_rpc_client.Update.getResponse(device_id)
+    visor__logMsg("VISOR, response: " + response)
+    return visor__varSendReqOk[device_id]
+  end
+  
+  def visor__valToStr(val, digits=0):
+    local s = to_str(val)
+    local delta = digits - str_len(s)
+    local negative = False
+    if (str_at(s, 0) == "-"):
+      negative = True
+      s = str_sub(s, 1)
+    end
+    while (delta > 0):
+      s = "0" + s
+      delta = delta -1
+    end
+    if negative:
+      s = "-" + s
+    end
+    return s
+  end
+  
+  def visor__setObjPos(device_id, pose, idx):
+    if (device_id == 1):
+      visor__objPos_1[idx] = pose
+    elif (device_id == 2):
+      visor__objPos_2[idx] = pose
+    elif (device_id == 3):
+      visor__objPos_3[idx] = pose
+    elif (device_id == 4):
+      visor__objPos_4[idx] = pose
+    elif (device_id == 5):
+      visor__objPos_5[idx] = pose
+    elif (device_id == 6):
+      visor__objPos_6[idx] = pose
+    elif (device_id == 7):
+      visor__objPos_7[idx] = pose
+    elif (device_id == 8):
+      visor__objPos_8[idx] = pose
+    end
+  end
+  
+  def visor__getObjPos(device_id, idx):
+    if (device_id == 1):
+      return visor__objPos_1[idx]
+    elif (device_id == 2):
+      return visor__objPos_2[idx]
+    elif (device_id == 3):
+      return visor__objPos_3[idx]
+    elif (device_id == 4):
+      return visor__objPos_4[idx]
+    elif (device_id == 5):
+      return visor__objPos_5[idx]
+    elif (device_id == 6):
+      return visor__objPos_6[idx]
+    elif (device_id == 7):
+      return visor__objPos_7[idx]
+    elif (device_id == 8):
+      return visor__objPos_8[idx]
+    end
+  end
+  
+  def visor__poseToVisorStr(tcpPose, useAxisAngle=False):
+    # Convert to RPY, default VISOR configuration
+    local rpy = rotvec2rpy([tcpPose[3], tcpPose[4], tcpPose[5]])
+  
+    poseStr = ""
+    i = 0
+    while (i < 6):
+      if (i > 2):
+        # Rotation, use RPY or axis angle and multiply by 1000
+        if (not useAxisAngle):
+          tcpPose[i] = r2d(rpy[i-3])
+        end
+        tcpPose[i] = floor(tcpPose[i] * 1000)
+      else:
+        # Location, convert to [mm] and multiply by 1000
+        tcpPose[i] = floor(tcpPose[i] * 1000000)
+      end
+      # Convert value to valid format (prefixing with '0')
+      # and add to pose string
+      poseStr = poseStr + visor__valToStr(tcpPose[i], 8)
+      i = i + 1
+    end
+    return poseStr
+  end
+  # end: URCap Installation Node
+  # begin: URCap Installation Node
+  #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+  #   Type: SLIDEKIT
+  skfslidekit = rpc_factory("xmlrpc", "http://127.0.0.1:30406/RPC2")
+  globalslidekitisrunning = False
+  slidekit_positionvariable = 0
+  slidekit_velocityvariable = 0
+  slidekit_accelerationvariable = 0
+  slidekit_decelarationvariable = 0
+  def slidekit_not_connected_halt_message():
+    message = "<p>Please check:"
+    message = message + "<br> - SLIDEKIT controller is powered on and hardware is connected"
+    message = message + "<br> - serial interface selection in installation node"
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " SLIDEKIT IS NOT CONNECTED ", False, True, blocking=True)
+    halt
+  end
+  def slidekit_not_initialized_halt_message():
+    message = "<p>Please go to installation node and select a SLIDEKIT type."
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " SLIDEKIT IS NOT INITIALIZED ", False, True, blocking=True)
+    halt
+  end
+  def slidekit_homing_not_done_halt_message():
+    message = "<p>Please check:"
+    message = message + "<br> - homing was performed"
+    message = message + "<br> - SLIDEKIT type was changed"
+    message = message + "<br> - URcap/robot version was changed"
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " HOMING IS NOT CALCULATED ", False, True, blocking=True)
+    halt
+  end
+  def slidekit_invalid_virtual_limits_halt_message():
+    message = "<p>Please set valid virtual limits in installation node."
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " VIRTUAL LIMITS ARE INVALID ", False, True, blocking=True)
+    halt
+  end
+  def slidekit_position_not_in_range_halt_message():
+    message = "<p>Please set position within the virtual limits."
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " POSITION IS OUT OF RANGE ", False, True, blocking=True)
+    halt
+  end
+  def slidekit_invalid_program_data_halt_message():
+    message = "<p>Please check velocity, acceleration and deceleration values."
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " INVALID MOTION PARAMETERS ", False, True, blocking=True)
+    halt
+  end
+  def slidekit_not_in_a_position_halt_message():
+    message = "<p>Please check by which means (human, software, remote) the robot program (play, stop, pause) is triggered."
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, "POSITION IS NOT REACHED ", False, True, blocking=True)
+    halt
+ end
+  def slidekit_entered_fault_state_halt_message(fault_code):
+    message = "<p>Slidekit has entered into the FAULT state."
+    message = message + "<br>" + str_cat("ERROR CODE: ", fault_code)
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, "SLIDEKIT ENTERED A FAULT STATE ", False, True, blocking=True)
+    halt
+ end
+  def sk_rtde_not_connected_halt_message():
+    message = "<p>RTDE connection is not yet established, please retry in 15 seconds."
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " RTDE IS NOT CONNECTED", False, True, blocking=True)
+    halt
+  end
+  def sk_system_is_not_ready_to_resume_halt_message():
+    message = "<p>Please check:"
+    message = message + "<br> - SLIDEKIT controller power supply"
+    message = message + "<br> - SLIDEKIT serial interface connection"
+    message = message + "<br> - SLIDEKIT homing was performed"
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " NOT READY FOR MOVEMENT ", False, True, blocking=True)
+    halt
+ end
+  def sk_unexpected_connection_lost_halt_message():
+    message = "<p>Please check:"
+    message = message + "<br> - SLIDEKIT controller power supply"
+    message = message + "<br> - SLIDEKIT communication connection"
+    message = message + "<br>"
+    message = message + "<br>More information in the operating manual."
+    message = message + "<br>Pressing any of the buttons aborts the program.</p>"
+    popup(message, " UNEXPECTED CONNECTION LOSS ", False, True, blocking=True)
+    halt
+ end
+  def sk_rtde_is_connected_internal():
+    local is_connected = False
+    is_connected = skfslidekit.rtde_is_connected()
+    return is_connected
+ end
+  def sk_rtde_is_robot_program_stopped_internal():
+    local is_stopped = False
+    is_stopped = skfslidekit.rtde_get_robot_program_is_stopped()
+    return is_stopped
+ end
+  def sk_check_data(data):
+    if not data:
+      slidekit_invalid_program_data_halt_message()
+    end
+  end
+  def sk_check_motion_parameters(velocity, acceleration, deceleration):
+    local valid = skfslidekit.check_parameters_are_valid(velocity, acceleration, deceleration)
+    if not valid:
+      slidekit_invalid_program_data_halt_message()
+    end
+  end
+  def sk_is_position_in_range(position):
+    local valid = True
+    local virtual_min = 0.0
+    local virtual_max = 409.0
+    if not (virtual_min <= position and position <= virtual_max):
+      valid = False
+    end
+    return valid
+  end
+  def checkSlideKitIsRunning():
+    if (globalslidekitisrunning == True):
+      return True
+    else:
+      return False
+    end
+  end
+  def setGlobalSlideKitIsRunning():
+    globalslidekitisrunning = True
+  end
+  def resetGlobalSlideKitIsRunning():
+    globalslidekitisrunning = False
+  end
+  def slidekit_target_reached_internal():
+    local last_result = skfslidekit.get_last_result()
+    return (last_result == "POSITION IS REACHED")
+  end
+  def slidekit_target_reached_calculated(desired_position):
+    local resolution = 0.1
+    local stroke = 409.0
+    current_position = skfslidekit.get_position_in_mm_for_sw(resolution, stroke)
+    local upper_limit = desired_position + resolution
+    local lower_limit = desired_position - resolution
+    local reached = (current_position <= upper_limit and current_position >= lower_limit)
+    return reached
+  end
+  def sk_is_system_ready(position):
+    local is_system_ready = sk_rtde_is_connected_internal()
+    is_system_ready = is_system_ready and skfslidekit.is_connected()
+    is_system_ready = is_system_ready and True
+    is_system_ready = is_system_ready and True
+    is_system_ready = is_system_ready and True
+    is_system_ready = is_system_ready and sk_is_position_in_range(position)
+    return is_system_ready
+  end
+  def sk_is_system_ready_with_popups(position):
+    local current_state = skfslidekit.get_pre_step_status()
+    if (current_state == "RTDE CONNECTION ERROR"):
+      sk_rtde_not_connected_halt_message()
+    elif (current_state == "SLIDEKIT CONNECTION ERROR"):
+      slidekit_not_connected_halt_message()
+    elif (current_state == "PROGRAM PAUSED" or current_state == "SAFETY BUTTON NO POWER CUT" or current_state == "EMERGENCY BUTTON NO POWER CUT"):
+      if not sk_is_system_ready(position):
+        sk_system_is_not_ready_to_resume_halt_message()
+      end
+    elif (current_state == "SAFETY BUTTON POWER CUT" or current_state == "EMERGENCY BUTTON POWER CUT"):
+      if not sk_wait_connection(5):
+        sk_system_is_not_ready_to_resume_halt_message()
+      end
+    else:
+      if not True:
+        slidekit_not_initialized_halt_message()
+      elif not True:
+        slidekit_homing_not_done_halt_message()
+      elif not True:
+        slidekit_invalid_virtual_limits_halt_message()
+      elif not sk_is_position_in_range(position):
+        slidekit_position_not_in_range_halt_message()
+      end
+    end
+    return False
+  end
+  def sk_wait_system_ready(timeout, desired_position):
+    local period = 0.1
+    local retries = (timeout/period) + 1
+    local retry = 0
+    while not sk_is_system_ready(desired_position) and retry<=retries:
+      retry = retry + 1
+      sleep(period)
+    end
+    return sk_is_system_ready(desired_position)
+ end
+  def sk_wait_connection(timeout):
+    local period = 0.1
+    local retries = (timeout/period) + 1
+    local retry = 0
+    while not skfslidekit.is_connected() and retry<=retries:
+      retry = retry + 1
+      sleep(period)
+    end
+    return skfslidekit.is_connected()
+ end
+  def sk_continue_loop_check(desired_position):
+    local continue_loop = True
+    local resolution = 0.1
+    local stroke = 409.0
+    local last_result = skfslidekit.get_last_result()
+    if (last_result == "RTDE CONNECTION ERROR"):
+      continue_loop = False
+      sk_rtde_not_connected_halt_message()
+    elif last_result == "POSITION IS REACHED":
+      continue_loop = False
+    elif (last_result == "SLIDEKIT CONNECTION ERROR" or last_result == "SLIDEKIT DOES NOT RESPONDING"):
+      continue_loop = False
+      sk_unexpected_connection_lost_halt_message()
+    elif last_result == "SLIDEKIT RUN INTO THE FAULT STATE":
+      continue_loop = False
+      local fault_code = skfslidekit.get_fault_code()
+      slidekit_entered_fault_state_halt_message(fault_code)
+    elif last_result == "POSITION IS NOT REACHED":
+      continue_loop = False
+      slidekit_not_in_a_position_halt_message()
+    elif (last_result == "PROGRAM PAUSED" or last_result == "SAFETY BUTTON NO POWER CUT" or last_result == "EMERGENCY BUTTON NO POWER CUT"):
+      if not sk_wait_system_ready(0.1, desired_position):
+        continue_loop = False
+        sk_unexpected_connection_lost_halt_message()
+      elif slidekit_target_reached_calculated(desired_position):
+        continue_loop = False
+      end
+    elif (last_result == "SAFETY BUTTON POWER CUT" or last_result == "EMERGENCY BUTTON POWER CUT"):
+      if not sk_wait_system_ready(5, desired_position):
+        continue_loop = False
+        sk_system_is_not_ready_to_resume_halt_message()
+      elif slidekit_target_reached_calculated(desired_position):
+        continue_loop = False
+      end
+    end
+    return continue_loop
+  end
+  def is_worker_active():
+    local is_active = False
+    is_active = skfslidekit.is_worker_active()
+    return is_active
+ end
+  def saveMoveProperties(position, vel, acc, dec):
+slidekit_positionvariable = position
+slidekit_velocityvariable = vel
+slidekit_accelerationvariable = acc
+slidekit_decelarationvariable = dec
+  end
+  def move_slidekit_sequentally_or_concurrently(position, vel, acc, dec, thr):
+    setGlobalSlideKitIsRunning()
+    saveMoveProperties(position, vel, acc, dec)
+    if thr == False:
+    	move()
+    else:
+    	thread MoveSlideKitThread():
+    	  move()
+    	  sync()
+      end
+      sync()
+      local threadHandle = run MoveSlideKitThread()
+    end
+  end
+  def move():
+    while not sk_rtde_is_robot_program_stopped_internal():
+      local position = slidekit_positionvariable
+skfslidekit.move_slidekit(slidekit_positionvariable, slidekit_velocityvariable, slidekit_accelerationvariable, slidekit_decelarationvariable)
+      while is_worker_active():
+        sleep(0.1)
+      end
+      if not sk_continue_loop_check(position):
+        resetGlobalSlideKitIsRunning()
+        break
+      end
+    end
+  end
+  def move_slidekit_sync_or_aync(position, vel, acc, dec, thr, validData):
+    sk_is_system_ready_with_popups(position)
+    sk_check_data(validData)
+    while checkSlideKitIsRunning():
+      sleep(0.1)
+    end
+    move_slidekit_sequentally_or_concurrently(position, vel, acc, dec, thr)
+  end
+  def is_system_ready_api_methods():
+    local is_system_ready = sk_rtde_is_connected_internal()
+    is_system_ready = is_system_ready and skfslidekit.is_connected()
+    is_system_ready = is_system_ready and True
+    is_system_ready = is_system_ready and True
+    return is_system_ready
+  end
+  def get_slidekit_is_moving():
+    return checkSlideKitIsRunning()
+  end
+  def move_slidekit(position, vel, acc, dec):
+    sk_is_system_ready_with_popups(position)
+    sk_check_motion_parameters(vel, acc, dec)
+    while checkSlideKitIsRunning():
+      sleep(0.1)
+    end
+    move_slidekit_sequentally_or_concurrently(position, vel, acc, dec, False)
+  end
+  def get_slidekit_position():
+    local position = -1.0
+    if is_system_ready_api_methods():
+      local resolution = 0.1
+      local stroke = 409.0
+      position = skfslidekit.get_position_in_mm_for_sw_api(resolution, stroke)
+    end
+    return position
+  end
+  def get_slidekit_reached_position():
+    local position_reached = False
+    if is_system_ready_api_methods():
+      position_reached = slidekit_target_reached_internal()
+    end
+    return position_reached
+ end
+  def get_slidekit_check_connection():
+    return skfslidekit.is_connected()
+ end
+  def get_slidekit_actual_current():
+    local actual_current = 0
+    if is_system_ready_api_methods():
+      actual_current = skfslidekit.get_actual_current_api()
+    end
+    return actual_current
+ end
+  # end: URCap Installation Node
+  step_count_f7f6684e_231b_4e1f_b650_19e73bb4b764 = 0.0
+  thread Step_Counter_Thread_dc413013_5f89_414c_b00d_1c238f126ffd():
+    while (True):
+      step_count_f7f6684e_231b_4e1f_b650_19e73bb4b764 = step_count_f7f6684e_231b_4e1f_b650_19e73bb4b764 + 1.0
+      sync()
+    end
+  end
+  run Step_Counter_Thread_dc413013_5f89_414c_b00d_1c238f126ffd()
+  global cmd=0
+  global num=0
+  global old_num=cmd
+  global snap_wait=2
+  global z_axis=0
+  global timer_1=0
+  global P_home_p=p[-.174031585101, -.526385822241, .271196126517, .001945950505, -3.135707882073, .001857937908]
+  global P_home_q=[4.710129438576036, -1.2937486124364508, -2.563546094952411, -0.8551019832893916, -4.714590813098218, 0.0020904140744641437]
+  global F_top_p=p[-.028900763239, -1.153423105206, .169999999967, -.001858637959, 3.141592088882, -.000000000001]
+  global F_top_q=[4.856445028006263, -2.314938696915741, -1.4582738620350746, -0.9403510757292857, -4.707774524023336, 0.14656359264830954]
+  global F_bottom_p=p[-.043285297246, -.830952912944, .169999999739, -.001858637958, 3.141592088882, -.000000000001]
+  global F_bottom_q=[4.902923615347742, -1.9217171217231481, -2.1605738564662094, -0.63127698541774, -4.709762237530046, 0.19471206371356864]
+  global via_wob_p=p[-.026547920570, -.720981830605, .185000000000, .001959070089, -3.135689219538, .001787435915]
+  global via_wob_q=[4.97063931664208, -1.7552998233751502, -2.3635546094310387, -0.5951502819444414, -4.716067630008403, 0.2627283223840795]
+  global wobble_p_p=p[-.026547920563, -.862614925536, .175000000000, .001959070089, -3.135689219538, .001787435915]
+  global wobble_p_q=[4.918969501006297, -1.9509535874156114, -2.0987348289746457, -0.6640014416701323, -4.715566387756343, 0.21055779653401008]
+  global lev_via_p=p[-.026547920570, -.720981830605, .185000000000, .001959070089, -3.135689219538, .001787435915]
+  global lev_via_q=[4.97063931664208, -1.7552998233751502, -2.3635546094310387, -0.5951502819444414, -4.716067630008403, 0.2627283223840795]
+  global Waypoint_1_p=p[-.050806297271, -.830952912786, .237363483430, -.001858637964, 3.141592103783, -.000000000001]
+  global Waypoint_1_q=[4.8918296876406755, -1.8222982805213412, -2.1257938509364642, -0.7654744028082332, -4.709090137339904, 0.1833299415535958]
+  global lp1_p=p[-.272320748583, -.953613645777, .164997275441, -.001967375923, 3.141592037570, .000000000044]
+  global lp1_q=[4.592394317433931, -2.1246626224493923, -1.8236619541026577, -0.7652409148693575, -4.708850363965908, -0.11661128381562058]
+  global lp2_p=p[-.229981611396, -1.412865043793, .165000000000, .001959070105, -3.135689219536, .001787435938]
+  global lp2_q=[4.669703098522633, -2.8724994534840746, -0.3659467204284592, -1.473729300250433, -4.711108667897022, -0.04355441974557195]
+  global lp3_p=p[.216380602609, -1.395360270003, .164999999939, .001959070084, -3.135689219535, .001787435916]
+  global lp3_q=[5.021873628721729, -2.797883150340247, -0.5170339518554474, -1.3993624127481041, -4.7114935965451386, 0.3091009180937747]
+  global Waypoint_2_p=p[-.026132406979, -1.149825905340, .164999999919, .001959070083, -3.135689219534, .001787435916]
+  global Waypoint_2_q=[4.860460349646762, -2.3148583455049403, -1.4697169483971138, -0.9287502955721765, -4.713833215658321, 0.15057103097252908]
+  global lp4_p=p[.111133109056, -.872182403961, .164999999941, .001959070084, -3.135689219533, .001787435916]
+  global lp4_q=[5.101133844279477, -1.9863660619584076, -2.067503460823996, -0.6609067975307275, -4.715440593355092, 0.39268340388121104]
+  global via_lev_p=p[-.025995121136, -.741891583299, .227138718475, .001945950480, -3.135707882078, .001857937912]
+  global via_lev_q=[4.962307441613867, -1.7095043851251335, -2.300520769273767, -0.703878353711243, -4.715469758647429, 0.25415091873823187]
+  global zp1_p=p[-.037691205330, -.836108394712, .239999999822, .001895276814, -3.135721026702, .001913255610]
+  global zp1_q=[4.9107245410160845, -1.824570702963145, -2.1164621717881626, -0.7725205470194192, -4.715047729728636, 0.20217694602911102]
+  global zp_2_p=p[-.025995121155, -.844455965542, .227138718451, .001945950480, -3.135707882078, .001857937912]
+  global zp_2_q=[4.925150979867389, -1.8528603213132175, -2.109084518896463, -0.7517326062114087, -4.715145939293691, 0.21660304105184824]
+  global Pt1_p=p[.039442778238, -.835813994243, .200000000000, -.001951769704, 3.141592047304, .000000000045]
+  global Pt1_q=[5.020812170563601, -1.8813584170403281, -2.138457551202431, -0.6937512495535039, -4.709440006955025, 0.3124096549574924]
+  global Pt2_p=p[-.027721604170, -.825842377018, .199999999835, -.001951769704, 3.141592047304, .000000000045]
+  global Pt2_q=[4.927357760689492, -1.8678854774395717, -2.1587060892662677, -0.6869757795659357, -4.709486197953845, 0.21899770316840872]
+  global Pt3_p=p[-.060385986500, -.827422412337, .199999999734, -.001951769704, 3.141592047304, .000000000044]
+  global Pt3_q=[4.878579140007648, -1.8726146647210271, -2.1516254598700595, -0.6893271768713909, -4.709470147380793, 0.17020428136352983]
+  global Pt4_p=p[-.121218910860, -.845773829046, .199999999403, -.001951769703, 3.141592047304, .000000000044]
+  global Pt4_q=[4.786432433132822, -1.9058367500205833, -2.1010790168832063, -0.7066512117251076, -4.709352538159089, 0.07795048067218616]
+  global Pt5_p=p[-.327509723476, -.954535696522, .199999999103, -.001951769701, 3.141592047304, .000000000044]
+  global Pt5_q=[4.528275446515025, -2.108488052434476, -1.7671355405043183, -0.8379413724829039, -4.708493906438709, -0.18097704569409245]
+  global Pt6_p=p[-.463251013536, -1.180996986474, .199999999095, -.001951769701, 3.141592047304, .000000000044]
+  global Pt6_q=[4.446556963913448, -2.4780232077404243, -1.085857751963383, -1.149682730663887, -4.70671152653266, -0.2645803487902647]
+  global Pt7_p=p[-.482802517335, -1.332826986267, .199999999072, -.001951769701, 3.141592047304, .000000000044]
+  global Pt7_q=[4.463569060288133, -2.8313340501809474, -0.387482920316617, -1.4947513811417323, -4.705297603202872, -0.2498031176327622]
+  global Pt8_p=p[-.468962221711, -1.311591368843, .199999999042, -.001951769701, 3.141592047304, .000000000044]
+  global Pt8_q=[4.470020678411551, -2.7423725847536993, -0.5664910410888524, -1.4047029438114471, -4.705600468744164, -0.2427612950025031]
+  global Pt9_p=p[-.163730585447, -1.285420074575, .199999999024, -.001951769701, 3.141592047304, .000000000043]
+  global Pt9_q=[4.721567236854637, -2.508381864607585, -1.0272723609922352, -1.1779096123523525, -4.70657147745476, 0.010251427199124589]
+  global Pt10_p=p[-.163730585447, -1.285420074575, .199999999024, -.001951769701, 3.141592047304, .000000000043]
+  global Pt10_q=[4.721567236854638, -2.5083818646075837, -1.027272360992237, -1.1779096123523516, -4.7065714774547684, 0.010251427199126393]
+  global timer_1_is_counting=False
+  thread Timer_Thread():
+    while (True):
+      if (timer_1_is_counting):
+        timer_1 = timer_1 + get_steptime()
+      end
+      sync()
+    end
+  end
+  run Timer_Thread()
+  def Sensor_log_check():
+    $ 808 "Sensor_log_check" "noBreak"
+    $ 809 "sleep(0.1)"
+    sleep(0.1)
+    $ 810 "Script: DIST_SENSOR_DATA_LOG.script"
+    # 1. 현재 로봇 포즈 및 좌표 계산 (mm 단위)
+    current_p = get_actual_tcp_pose()
+    pos_x = current_p[0] * 1000
+    pos_y = current_p[1] * 1000
+    
+    # 2. 아날로그 0번 전압 읽기 및 NaN/범위 검증
+    v_raw = get_analog_in(0)
+    
+    # 전압값이 NaN이거나 범위를 벗어날 경우를 위한 처리
+    if (v_raw != v_raw):
+        v_in = 0.0
+    elif (v_raw > 10.0):
+        v_in = 10.0
+    elif (v_raw < 0.0):
+        v_in = 0.0
+    else:
+        v_in = v_raw
+    end
+    
+    # 3. 거리 계산 (0V=40mm, 10V=200mm)
+    calc_h = (v_in * 16.0) + 40.0
+    
+    # 4. 모든 정보를 하나의 문자열로 합치기 (to_str 사용)
+    # 형식: [Name] X:00 Y:00 Volt:0.0V Height:00mm
+    msg = "ID:" + to_str(chk_p)
+    msg = msg + " X:" + to_str(pos_x)
+    msg = msg + " Y:" + to_str(pos_y)
+    msg = msg + " Volt:" + to_str(v_in) + "V"
+    msg = msg + " H:" + to_str(calc_h) + "mm"
+    
+    # 5. 최종 로그 출력
+    textmsg("SCAN_DATA: ", msg)
+  end
+  def way():
+    $ 811 "way" "noBreak"
+    $ 812 "3Point check (always open)"
+    # begin: URCap Program Node
+    #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+    #   Type: SLIDEKIT
+    $ 813 "SLIDE: 408.8"
+    move_slidekit_sync_or_aync(408.8, 167, 167, 167, False, True)
+    # end: URCap Program Node
+    $ 814 "Wait: 0.5"
+    sleep(0.5)
+    $ 815 "MoveL"
+    $ 816 "Pt1" "breakAfter"
+    movel(Pt1_p, a=1.2, v=0.25)
+    $ 819 "Wait: 5.0"
+    sleep(5.0)
+    $ 820 "measure_P1()"
+    measure_P1()
+    $ 821 "Wait: 1.0"
+    sleep(1.0)
+    $ 822 "MoveL"
+    $ 823 "Pt2" "breakAfter"
+    movel(Pt2_p, a=1.2, v=0.25)
+    $ 827 "Wait: 5.0"
+    sleep(5.0)
+    $ 828 "measure_P2()"
+    measure_P2()
+    $ 829 "Wait: 1.0"
+    sleep(1.0)
+    $ 830 "Wait: 0.5"
+    sleep(0.5)
+    $ 831 "MoveL"
+    $ 832 "Pt3" "breakAfter"
+    movel(Pt3_p, a=1.2, v=0.25)
+    $ 836 "Wait: 5.0"
+    sleep(5.0)
+    $ 837 "measure_P3()"
+    measure_P3()
+    $ 838 "Wait: 1.0"
+    sleep(1.0)
+    $ 843 "5 point check (2 points add)"
+    $ 844 "MoveL"
+    $ 845 "Pt4" "breakAfter"
+    movel(Pt4_p, a=1.2, v=0.25)
+    $ 849 "Wait: 5.0"
+    sleep(5.0)
+    $ 850 "measure_P4()"
+    measure_P4()
+    $ 851 "Wait: 1.0"
+    sleep(1.0)
+    $ 854 "MoveL"
+    $ 855 "Pt5" "breakAfter"
+    movel(Pt5_p, a=1.2, v=0.25)
+    $ 859 "Wait: 5.0"
+    sleep(5.0)
+    $ 860 "measure_P5()"
+    measure_P5()
+    $ 861 "Wait: 1.0"
+    sleep(1.0)
+    $ 867 "10 point check (5points add)"
+    $ 868 "MoveL"
+    $ 869 "Pt6" "breakAfter"
+    movel(Pt6_p, a=1.2, v=0.25)
+    $ 873 "Wait: 5.0"
+    sleep(5.0)
+    $ 874 "measure_P6()"
+    measure_P6()
+    $ 875 "Wait: 1.0"
+    sleep(1.0)
+    $ 876 "MoveL"
+    $ 877 "Pt7" "breakAfter"
+    movel(Pt7_p, a=1.2, v=0.25)
+    $ 880 "Wait: 5.0"
+    sleep(5.0)
+    $ 881 "measure_P7()"
+    measure_P7()
+    $ 882 "Wait: 1.0"
+    sleep(1.0)
+    $ 883 "MoveL"
+    $ 885 "Pt8" "breakAfter"
+    movel(Pt8_p, a=1.2, v=0.25)
+    $ 889 "Wait: 5.0"
+    sleep(5.0)
+    $ 890 "measure_P8()"
+    measure_P8()
+    $ 891 "Wait: 1.0"
+    sleep(1.0)
+    $ 892 "MoveL"
+    $ 893 "Pt9" "breakAfter"
+    movel(Pt9_p, a=1.2, v=0.25)
+    $ 896 "Wait: 5.0"
+    sleep(5.0)
+    $ 897 "measure_P9()"
+    measure_P9()
+    $ 898 "Wait: 1.0"
+    sleep(1.0)
+    $ 899 "MoveL"
+    # begin: URCap Program Node
+    #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+    #   Type: SLIDEKIT
+    $ 900 "SLIDE: 108.8"
+    move_slidekit_sync_or_aync(108.8, 167, 167, 167, False, True)
+    # end: URCap Program Node
+    $ 901 "Pt10" "breakAfter"
+    movel(Pt10_p, a=1.2, v=0.25)
+    $ 904 "Wait: 5.0"
+    sleep(5.0)
+    $ 905 "measure_P10()"
+    measure_P10()
+    $ 906 "Wait: 1.0"
+    sleep(1.0)
+    $ 907 "MoveL"
+    # begin: URCap Program Node
+    #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+    #   Type: SLIDEKIT
+    $ 908 "SLIDE: 408.8"
+    move_slidekit_sync_or_aync(408.8, 167, 167, 167, False, True)
+    # end: URCap Program Node
+    $ 909 "Pt3" "breakAfter"
+    movel(Pt3_p, a=1.2, v=0.25)
+  end
+  $ 2 "BeforeStart"
+  $ 3 "initial"
+  $ 4 "num≔0"
+  global num=0
+  $ 5 "cmd≔read_input_integer_register(20)"
+  global cmd=read_input_integer_register(20)
+  $ 6 "LP_fixed≔p[0,0,0,0,0,0]"
+  global LP_fixed=p[0,0,0,0,0,0]
+  $ 7 "target_check≔read_output_integer_register(17)"
+  global target_check=read_output_integer_register(17)
+  $ 8 "coefficient≔0.0"
+  global coefficient=0.0
+  $ 9 "old_num≔cmd"
+  global old_num=cmd
+  $ 10 "z_axis≔0"
+  global z_axis=0
+  $ 11 "slide_dis≔0"
+  global slide_dis=0
+  $ 12 "snap_wait≔2"
+  global snap_wait=2
+  $ 13 "del_stm≔get_actual_tcp_pose()"
+  global del_stm= get_actual_tcp_pose ()
+  $ 14 "measure_before"
+  $ 15 "Script: analog_mirroring.script"
+  # 1. 전역 변수 초기화 (정밀도 유지를 위해 0.00000 형태로 초기화)
+  global current_voltage = 0.00000
+  global current_height = 0.00000
+  
+  thread displacement_monitor():
+      # 센서 사양 상수
+      local SENSOR_MIN_MM = 40.0
+      local SENSOR_MAX_MM = 200.0
+      local VOLT_RANGE = 10.0
+  
+      # 기울기 (160mm / 10V = 16.0)
+      local slope = (SENSOR_MAX_MM - SENSOR_MIN_MM) / VOLT_RANGE
+  
+      while (True):
+          # 1. AI0 전압 정밀하게 읽기 (기본적으로 float64 수준의 정밀도를 가집니다)
+          current_voltage = get_analog_in(0)
+  
+          # 2. 높이 계산 ($Voltage * 16 + 40$)
+          # 변수 탭에서 소수점 끝까지 확인 가능하도록 대입
+          current_height = (current_voltage * slope) + SENSOR_MIN_MM
+  
+          # 3. 아날로그 출력 정밀 복제
+          # 5.22 버전에서 값의 손실을 최소화하기 위해 직접 비율 계산 후 전달
+          # AO 포트는 0.0~1.0 사이의 float을 인자로 받습니다.
+          local target_ratio = current_voltage / 10.0
+          set_analog_out(0, target_ratio)
+  
+          # 4. 실시간 동기화 (2ms)
+          sync()
+      end
+  end
+  
+  # 쓰레드 실행
+  monitor_handler = run displacement_monitor()
+  $ 16 "Script: get_pose_func.script"
+  
+  # ========================================
+  # [Fitting 계수값 저장]
+  # ========================================
+  
+  global PLANE_A = 0.0
+  global PLANE_B = 0.0
+  global PLANE_C = 0.0
+  global PLANE_D = 0.0
+  
+  # ========================================
+  # [Linear Axis – Point별 위치 저장]
+  # ========================================
+  
+  global P1_L = 0.0
+  global P2_L = 0.0
+  global P3_L = 0.0
+  global P4_L = 0.0
+  global P5_L = 0.0
+  global P6_L = 0.0
+  global P7_L = 0.0
+  global P8_L = 0.0
+  global P9_L = 0.0
+  global P10_L = 0.0
+  
+  # ========================================
+  # [1] 센서 스펙 설정 (0~10V = 40~200mm)
+  # ========================================
+  global PI = 3.141592653589793
+  global SENSOR_V_MIN = 0.0
+  global SENSOR_V_MAX = 10.0
+  global SENSOR_MM_MIN = 40.0
+  global SENSOR_MM_MAX = 200.0
+  
+  # ========================================
+  # [2] 측정값 저장 변수
+  # ========================================
+  
+  global TCP_Z_HEIGHT = 0.0    # mm 단위
+  
+  # --- P1 측정값 ---
+  global P1_X = 0.0
+  global P1_Y = 0.0
+  global P1_SENSOR_V = 0.0
+  
+  # --- P2 측정값 ---
+  global P2_X = 0.0
+  global P2_Y = 0.0
+  global P2_SENSOR_V = 0.0
+  
+  # --- P3 측정값 ---
+  global P3_X = 0.0
+  global P3_Y = 0.0
+  global P3_SENSOR_V = 0.0
+  
+  # --- P4 측정값 ---
+  global P4_X = 0.0
+  global P4_Y = 0.0
+  global P4_SENSOR_V = 0.0
+  
+  # --- P5 측정값 ---
+  global P5_X = 0.0
+  global P5_Y = 0.0
+  global P5_SENSOR_V = 0.0
+  
+  # --- P6 측정값 ---
+  global P6_X = 0.0
+  global P6_Y = 0.0
+  global P6_SENSOR_V = 0.0
+  
+  # --- P7 측정값 ---
+  global P7_X = 0.0
+  global P7_Y = 0.0
+  global P7_SENSOR_V = 0.0
+  
+  # --- P8 측정값 ---
+  global P8_X = 0.0
+  global P8_Y = 0.0
+  global P8_SENSOR_V = 0.0
+  
+  # --- P9 측정값 ---
+  global P9_X = 0.0
+  global P9_Y = 0.0
+  global P9_SENSOR_V = 0.0
+  
+  # --- P10 측정값 ---
+  global P10_X = 0.0
+  global P10_Y = 0.0
+  global P10_SENSOR_V = 0.0
+  
+  # --- 원점 설정 ---
+  global ORIGIN_X = 0.0
+  global ORIGIN_Y = 0.0
+  global ORIGIN_RZ_DEG = 0.0
+  
+  # --- 결과 저장 변수 ---
+  global RESULT_FEATURE = p[0,0,0,0,0,0]
+  
+  
+  
+  
+  
+  global SENSOR_V_MIN_2 = 0.0
+            global SENSOR_V_MAX_2 = 10.0
+            global SENSOR_MM_MIN_2 = 40.0
+            global SENSOR_MM_MAX_2 = 200.0
+  
+  	  global LP1_fixed = p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000]
+            global LP2_fixed = p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000]
+            global LP3_fixed = p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000]
+            global LP4_fixed = p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000]
+  
+   def read_sensor_vol():
+              local cnt = 0
+              local sum = 0
+              local vol = 0
+              while(cnt < 30) :
+                sum = sum + get_standard_analog_in(0)
+                sleep(0.01)
+                cnt = cnt + 1
+              end
+              vol = sum / 30
+              return vol
+            end
+  
+            def vol_to_mm(v):
+              local mm = (v - SENSOR_V_MIN_2) * (SENSOR_MM_MAX_2 - SENSOR_MM_MIN_2) / (SENSOR_V_MAX_2 - SENSOR_V_MIN_2) + SENSOR_MM_MIN_2
+              return mm
+            end
+  
+  
+  
+  def get_tcp_pose(n):
+               textmsg("Leveling Position ", n)
+      	local tcp = get_actual_tcp_pose()
+               local z_sensor = read_sensor_vol()
+      	textmsg("POSE X : ", tcp[0] * 1000)
+  	textmsg("POSE Y : ", tcp[1] * 1000)
+              textmsg("POSE Z : ", tcp[2] * 1000)
+  	textmsg("SENSOR Z : ", vol_to_mm(z_sensor))
+  end
+  
+  def linear_compensated_pose(lp_p):
+    LP_fixed = lp_p
+    LP_fixed[2] = LP_fixed[2] + (coefficient * -300.0)/1000.0
+  end
+  
+  
+  
+  #def get_linear_pose():
+  #	l_teach_mm = get_slidekit_position()
+  #end
+  
+  $ 17 "chk_p≔'0'"
+  global chk_p="0"
+  while (True):
+    $ 18 "Robot Program"
+    $ 24 "Loop"
+    while (True):
+      $ 25 "timer_1: 초기화"
+      timer_1 = 0
+      $ 26 "timer_1: 시작"
+      timer_1_is_counting = True
+      $ 27 "cmd≔read_input_integer_register(18)"
+      global cmd=read_input_integer_register(18)
+      $ 28 "num≔read_input_integer_register(20)"
+      global num=read_input_integer_register(20)
+      $ 29 "z_axis≔read_input_integer_register(19)"
+      global z_axis=read_input_integer_register(19)
+      $ 30 "target_check≔read_output_integer_register(17)"
+      global target_check=read_output_integer_register(17)
+      $ 31 "sync()"
+      sync()
+      $ 32 "If num≠old_num"
+      if (num != old_num):
+        $ 33 "flatness"
+        $ 34 "If cmd≟100"
+        if (cmd == 100):
+          $ 35 "seq"
+          $ 36 "write_output_integer_register(18,0)"
+          write_output_integer_register(18,0)
+          $ 37 "Wait: 0.01"
+          sleep(0.01)
+          # begin: URCap Program Node
+          #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+          #   Type: SLIDEKIT
+          $ 38 "SLIDE: 408.8"
+          move_slidekit_sync_or_aync(408.8, 250, 500, 500, False, True)
+          # end: URCap Program Node
+          $ 39 "MoveL"
+          $ 40 "P_home" "breakAfter"
+          movel(P_home_p, a=1.2, v=0.25)
+          $ 42 "write_output_integer_register(18,1)"
+          write_output_integer_register(18,1)
+          $ 43 "Wait: 0.5"
+          sleep(0.5)
+        else:
+          $ 44 "ElseIf cmd≟101"
+          if (cmd == 101):
+            $ 45 "seq"
+            $ 46 "write_output_integer_register(18,0)"
+            write_output_integer_register(18,0)
+            $ 47 "Wait: 0.01"
+            sleep(0.01)
+            # begin: URCap Program Node
+            #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+            #   Type: SLIDEKIT
+            $ 48 "SLIDE: 408.8"
+            move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+            # end: URCap Program Node
+            $ 49 "MoveL"
+            $ 51 "P_home" "breakAfter"
+            movel(P_home_p, a=1.2, v=0.25)
+            $ 52 "write_output_integer_register(18,1)"
+            write_output_integer_register(18,1)
+            $ 53 "Wait: 0.5"
+            sleep(0.5)
+          else:
+            $ 54 "ElseIf cmd≟102"
+            if (cmd == 102):
+              $ 55 "seq"
+              $ 56 "write_output_integer_register(18,0)"
+              write_output_integer_register(18,0)
+              $ 57 "Wait: 0.01"
+              sleep(0.01)
+              # begin: URCap Program Node
+              #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+              #   Type: SLIDEKIT
+              $ 58 "SLIDE: 408.8"
+              move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+              # end: URCap Program Node
+              $ 59 "MoveL"
+              $ 61 "F_top" "breakAfter"
+              movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], F_top_p)), a=1.2, v=0.25)
+              $ 67 "sleep(snap_wait)"
+              sleep(snap_wait)
+              $ 68 "write_output_integer_register(18,1)"
+              write_output_integer_register(18,1)
+              $ 69 "Wait: 0.5"
+              sleep(0.5)
+            else:
+              $ 70 "ElseIf cmd≟103"
+              if (cmd == 103):
+                $ 71 "seq"
+                $ 72 "write_output_integer_register(18,0)"
+                write_output_integer_register(18,0)
+                $ 73 "Wait: 0.01"
+                sleep(0.01)
+                # begin: URCap Program Node
+                #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                #   Type: SLIDEKIT
+                $ 74 "SLIDE: 408.8"
+                move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                # end: URCap Program Node
+                $ 75 "MoveL"
+                $ 77 "F_bottom" "breakAfter"
+                movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], F_bottom_p)), a=1.2, v=0.25)
+                $ 83 "write_output_integer_register(18,1)"
+                write_output_integer_register(18,1)
+                $ 84 "Wait: 0.5"
+                sleep(0.5)
+              end
+            end
+          end
+        end
+        $ 85 "wabble"
+        $ 86 "If cmd≟200"
+        if (cmd == 200):
+          $ 87 "Wait: 0.01"
+          sleep(0.01)
+          $ 88 "seq"
+          $ 89 "write_output_integer_register(18,0)"
+          write_output_integer_register(18,0)
+          $ 90 "Wait: 0.01"
+          sleep(0.01)
+          # begin: URCap Program Node
+          #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+          #   Type: SLIDEKIT
+          $ 91 "SLIDE: 408.8"
+          move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+          # end: URCap Program Node
+          $ 92 "MoveL"
+          $ 93 "P_home" "breakAfter"
+          movel(P_home_p, a=1.2, v=0.25)
+          $ 94 "write_output_integer_register(18,1)"
+          write_output_integer_register(18,1)
+          $ 95 "Wait: 0.5"
+          sleep(0.5)
+        else:
+          $ 96 "ElseIf cmd≟201"
+          if (cmd == 201):
+            $ 97 "Wait: 0.01"
+            sleep(0.01)
+            $ 98 "seq"
+            $ 99 "write_output_integer_register(18,0)"
+            write_output_integer_register(18,0)
+            $ 100 "Wait: 0.01"
+            sleep(0.01)
+            # begin: URCap Program Node
+            #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+            #   Type: SLIDEKIT
+            $ 101 "SLIDE: 408.8"
+            move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+            # end: URCap Program Node
+            $ 102 "MoveL"
+            $ 103 "via_wob" "breakAfter"
+            movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], via_wob_p)), a=1.2, v=0.25)
+            $ 104 "wobble_p" "breakAfter"
+            movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], wobble_p_p)), a=1.2, v=0.25)
+            $ 105 "Mesurement log"
+            $ 106 "chk_p≔'Wobble, cmd=201'"
+            global chk_p="Wobble, cmd=201"
+            $ 107 "Wait: 5.0"
+            sleep(5.0)
+            $ 108 "Call Sensor_log_check"
+            Sensor_log_check()
+            $ 109 "Wait: 0.5"
+            sleep(0.5)
+            $ 110 "sleep(snap_wait)"
+            sleep(snap_wait)
+            $ 111 "write_output_integer_register(18,1)"
+            write_output_integer_register(18,1)
+            $ 112 "Wait: 0.5"
+            sleep(0.5)
+          else:
+            $ 113 "ElseIf cmd≟202"
+            if (cmd == 202):
+              $ 114 "Wait: 0.01"
+              sleep(0.01)
+              $ 115 "seq"
+              $ 116 "write_output_integer_register(18,0)"
+              write_output_integer_register(18,0)
+              $ 117 "Wait: 0.01"
+              sleep(0.01)
+              # begin: URCap Program Node
+              #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+              #   Type: SLIDEKIT
+              $ 118 "SLIDE: 408.8"
+              move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+              # end: URCap Program Node
+              $ 119 "MoveL"
+              $ 120 "via_wob" "breakAfter"
+              movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], via_wob_p)), a=1.2, v=0.25)
+              $ 121 "wobble_p" "breakAfter"
+              movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], wobble_p_p)), a=1.2, v=0.25)
+              $ 127 "sleep(snap_wait)"
+              sleep(snap_wait)
+              $ 128 "write_output_integer_register(18,1)"
+              write_output_integer_register(18,1)
+              $ 129 "Wait: 0.5"
+              sleep(0.5)
+            end
+          end
+        end
+        $ 130 "leveling"
+        $ 131 "If cmd≟300"
+        if (cmd == 300):
+          $ 132 "Wait: 0.01"
+          sleep(0.01)
+          $ 133 "via_home"
+          $ 134 "seq_home"
+          $ 135 "write_output_integer_register(18,0)"
+          write_output_integer_register(18,0)
+          $ 136 "Wait: 0.01"
+          sleep(0.01)
+          # begin: URCap Program Node
+          #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+          #   Type: SLIDEKIT
+          $ 137 "SLIDE: 408.8"
+          move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+          # end: URCap Program Node
+          $ 138 "MoveL"
+          $ 139 "lev_via" "breakAfter"
+          movel(lev_via_p, a=1.2, v=0.25)
+          $ 140 "P_home" "breakAfter"
+          movel(P_home_p, a=1.2, v=0.25)
+          $ 141 "write_output_integer_register(18,1)"
+          write_output_integer_register(18,1)
+          $ 142 "Wait: 0.5"
+          sleep(0.5)
+        else:
+          $ 143 "ElseIf cmd≟301"
+          if (cmd == 301):
+            $ 144 "Wait: 0.01"
+            sleep(0.01)
+          else:
+            $ 145 "ElseIf cmd≟302"
+            if (cmd == 302):
+              $ 146 "Wait: 0.01"
+              sleep(0.01)
+              $ 147 "seq"
+              $ 148 "write_output_integer_register(18,0)"
+              write_output_integer_register(18,0)
+              $ 149 "Wait: 0.01"
+              sleep(0.01)
+              # begin: URCap Program Node
+              #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+              #   Type: SLIDEKIT
+              $ 150 "SLIDE: 408.8"
+              move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+              # end: URCap Program Node
+              $ 151 "MoveL"
+              $ 152 "Waypoint_1" "breakAfter"
+              movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], Waypoint_1_p)), a=1.2, v=0.25)
+              $ 153 "lp1" "breakAfter"
+              movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], lp1_p)), a=1.2, v=0.25)
+              $ 161 "write_output_integer_register(18,1)"
+              write_output_integer_register(18,1)
+              $ 162 "Wait: 0.5"
+              sleep(0.5)
+            else:
+              $ 163 "ElseIf cmd≟303"
+              if (cmd == 303):
+                $ 164 "Wait: 0.01"
+                sleep(0.01)
+                $ 165 "seq"
+                $ 166 "write_output_integer_register(18,0)"
+                write_output_integer_register(18,0)
+                $ 167 "Wait: 0.01"
+                sleep(0.01)
+                $ 169 "linear_compensated_pose(lp2)"
+                linear_compensated_pose(lp2_p)
+                $ 170 "MoveL"
+                $ 171 "If coefficient ≟ 0"
+                if (coefficient  ==  0):
+                  $ 172 "lp2" "breakAfter"
+                  movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], lp2_p)), a=1.2, v=0.25)
+                else:
+                  $ 173 "Else" "noBreak"
+                  $ 174 "LP_fixed" "breakAfter"
+                  movel(pose_trans(SPK, LP_fixed), a=1.2, v=0.25)
+                end
+                $ 176 "Wait: 0.5"
+                sleep(0.5)
+                # begin: URCap Program Node
+                #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                #   Type: SLIDEKIT
+                $ 177 "SLIDE: 108.8"
+                move_slidekit_sync_or_aync(108.8, 500, 500, 500, False, True)
+                # end: URCap Program Node
+                $ 190 "write_output_integer_register(18,1)"
+                write_output_integer_register(18,1)
+                $ 191 "Wait: 0.5"
+                sleep(0.5)
+              else:
+                $ 192 "ElseIf cmd≟304"
+                if (cmd == 304):
+                  $ 193 "Wait: 0.01"
+                  sleep(0.01)
+                  $ 194 "seq"
+                  $ 195 "write_output_integer_register(18,0)"
+                  write_output_integer_register(18,0)
+                  $ 196 "Wait: 0.01"
+                  sleep(0.01)
+                  # begin: URCap Program Node
+                  #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                  #   Type: SLIDEKIT
+                  $ 197 "SLIDE: 108.8"
+                  move_slidekit_sync_or_aync(108.8, 500, 500, 500, False, True)
+                  # end: URCap Program Node
+                  $ 198 "linear_compensated_pose(lp3)"
+                  linear_compensated_pose(lp3_p)
+                  $ 199 "MoveL"
+                  $ 200 "If coefficient ≟ 0"
+                  if (coefficient  ==  0):
+                    $ 201 "lp3" "breakAfter"
+                    movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], lp3_p)), a=1.2, v=0.25)
+                  else:
+                    $ 202 "Else" "noBreak"
+                    $ 203 "LP_fixed" "breakAfter"
+                    movel(pose_trans(SPK, LP_fixed), a=1.2, v=0.25)
+                  end
+                  $ 213 "write_output_integer_register(18,1)"
+                  write_output_integer_register(18,1)
+                  $ 214 "Wait: 0.5"
+                  sleep(0.5)
+                else:
+                  $ 215 "ElseIf cmd≟305"
+                  if (cmd == 305):
+                    $ 216 "Wait: 0.01"
+                    sleep(0.01)
+                    $ 217 "seq"
+                    $ 218 "write_output_integer_register(18,0)"
+                    write_output_integer_register(18,0)
+                    $ 219 "Wait: 0.01"
+                    sleep(0.01)
+                    # begin: URCap Program Node
+                    #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                    #   Type: SLIDEKIT
+                    $ 220 "SLIDE: 408.8"
+                    move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                    # end: URCap Program Node
+                    $ 221 "MoveL"
+                    $ 222 "Waypoint_2" "breakAfter"
+                    movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], Waypoint_2_p)), a=1.2, v=0.25)
+                    $ 223 "lp4" "breakAfter"
+                    movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], lp4_p)), a=1.2, v=0.25)
+                    $ 231 "write_output_integer_register(18,1)"
+                    write_output_integer_register(18,1)
+                    $ 232 "Wait: 0.5"
+                    sleep(0.5)
+                  else:
+                    $ 252 "ElseIf cmd≟320"
+                    if (cmd == 320):
+                      $ 253 "via_home"
+                      $ 254 "seq_home"
+                      $ 255 "write_output_integer_register(18,0)"
+                      write_output_integer_register(18,0)
+                      $ 256 "Wait: 0.01"
+                      sleep(0.01)
+                      # begin: URCap Program Node
+                      #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                      #   Type: SLIDEKIT
+                      $ 257 "SLIDE: 408.8"
+                      move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                      # end: URCap Program Node
+                      $ 258 "MoveL"
+                      $ 259 "via_lev" "breakAfter"
+                      movel(via_lev_p, a=1.2, v=0.25)
+                      $ 260 "MoveL"
+                      $ 261 "P_home" "breakAfter"
+                      movel(P_home_p, a=1.2, v=0.25)
+                      $ 262 "write_output_integer_register(18,1)"
+                      write_output_integer_register(18,1)
+                      $ 263 "Wait: 0.5"
+                      sleep(0.5)
+                    else:
+                      $ 264 "ElseIf cmd≟321"
+                      if (cmd == 321):
+                        $ 265 "via_p1"
+                        $ 266 "seq_home"
+                        $ 267 "write_output_integer_register(18,0)"
+                        write_output_integer_register(18,0)
+                        $ 268 "Wait: 0.01"
+                        sleep(0.01)
+                        # begin: URCap Program Node
+                        #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                        #   Type: SLIDEKIT
+                        $ 269 "SLIDE: 408.8"
+                        move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                        # end: URCap Program Node
+                        $ 272 "MoveL"
+                        $ 273 "P_home" "breakAfter"
+                        movel(P_home_p, a=1.2, v=0.25)
+                        $ 274 "write_output_integer_register(18,1)"
+                        write_output_integer_register(18,1)
+                        $ 275 "seq"
+                        $ 276 "write_output_integer_register(18,0)"
+                        write_output_integer_register(18,0)
+                        $ 277 "Wait: 0.01"
+                        sleep(0.01)
+                        # begin: URCap Program Node
+                        #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                        #   Type: SLIDEKIT
+                        $ 278 "SLIDE: 408.8"
+                        move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                        # end: URCap Program Node
+                        $ 279 "MoveL"
+                        $ 280 "via_lev" "breakAfter"
+                        movel(via_lev_p, a=1.2, v=0.25)
+                        $ 281 "MoveL"
+                        $ 282 "lp1" "breakAfter"
+                        movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], lp1_p)), a=1.2, v=0.25)
+                        $ 283 "Mesurement log"
+                        $ 284 "chk_p≔'Leveling LP_1, cmd=321'"
+                        global chk_p="Leveling LP_1, cmd=321"
+                        $ 285 "Wait: 5.0"
+                        sleep(5.0)
+                        $ 286 "Call Sensor_log_check"
+                        Sensor_log_check()
+                        $ 287 "Wait: 0.5"
+                        sleep(0.5)
+                        $ 288 "write_output_integer_register(18,1)"
+                        write_output_integer_register(18,1)
+                        $ 289 "Wait: 0.5"
+                        sleep(0.5)
+                      else:
+                        $ 290 "ElseIf cmd≟322"
+                        if (cmd == 322):
+                          $ 291 "via_p2"
+                          $ 292 "seq_home"
+                          $ 293 "write_output_integer_register(18,0)"
+                          write_output_integer_register(18,0)
+                          $ 294 "Wait: 0.01"
+                          sleep(0.01)
+                          # begin: URCap Program Node
+                          #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                          #   Type: SLIDEKIT
+                          $ 295 "SLIDE: 408.8"
+                          move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                          # end: URCap Program Node
+                          $ 296 "MoveL"
+                          $ 297 "via_lev" "breakAfter"
+                          movel(via_lev_p, a=1.2, v=0.25)
+                          $ 298 "MoveL"
+                          $ 299 "P_home" "breakAfter"
+                          movel(P_home_p, a=1.2, v=0.25)
+                          $ 300 "write_output_integer_register(18,1)"
+                          write_output_integer_register(18,1)
+                          $ 301 "Wait: 0.5"
+                          sleep(0.5)
+                          $ 302 "seq"
+                          $ 303 "write_output_integer_register(18,0)"
+                          write_output_integer_register(18,0)
+                          $ 304 "Wait: 0.01"
+                          sleep(0.01)
+                          $ 305 "MoveJ"
+                          $ 306 "via_lev" "breakAfter"
+                          movej(get_inverse_kin(via_lev_p, qnear=via_lev_q), a=1.3962634015954636, v=1.0471975511965976)
+                          $ 307 "MoveL"
+                          $ 308 "lp2" "breakAfter"
+                          movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], lp2_p)), a=1.2, v=0.25)
+                          # begin: URCap Program Node
+                          #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                          #   Type: SLIDEKIT
+                          $ 309 "SLIDE: 108.8"
+                          move_slidekit_sync_or_aync(108.8, 500, 500, 500, False, True)
+                          # end: URCap Program Node
+                          $ 310 "Mesurement log"
+                          $ 311 "chk_p≔'Leveling LP_2, cmd=322'"
+                          global chk_p="Leveling LP_2, cmd=322"
+                          $ 312 "Wait: 5.0"
+                          sleep(5.0)
+                          $ 313 "Call Sensor_log_check"
+                          Sensor_log_check()
+                          $ 314 "Wait: 0.5"
+                          sleep(0.5)
+                          $ 315 "write_output_integer_register(18,1)"
+                          write_output_integer_register(18,1)
+                          $ 316 "Wait: 0.5"
+                          sleep(0.5)
+                        else:
+                          $ 317 "ElseIf cmd≟323"
+                          if (cmd == 323):
+                            $ 318 "via_p3"
+                            $ 319 "seq_home"
+                            $ 320 "write_output_integer_register(18,0)"
+                            write_output_integer_register(18,0)
+                            $ 321 "Wait: 0.01"
+                            sleep(0.01)
+                            # begin: URCap Program Node
+                            #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                            #   Type: SLIDEKIT
+                            $ 322 "SLIDE: 408.8"
+                            move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                            # end: URCap Program Node
+                            $ 323 "MoveL"
+                            $ 324 "via_lev" "breakAfter"
+                            movel(via_lev_p, a=1.2, v=0.25)
+                            $ 325 "MoveL"
+                            $ 326 "P_home" "breakAfter"
+                            movel(P_home_p, a=1.2, v=0.25)
+                            $ 327 "write_output_integer_register(18,1)"
+                            write_output_integer_register(18,1)
+                            $ 328 "Wait: 0.5"
+                            sleep(0.5)
+                            $ 329 "seq"
+                            $ 330 "write_output_integer_register(18,0)"
+                            write_output_integer_register(18,0)
+                            $ 331 "Wait: 0.01"
+                            sleep(0.01)
+                            $ 332 "MoveL"
+                            $ 333 "via_lev" "breakAfter"
+                            movel(via_lev_p, a=1.2, v=0.25)
+                            $ 334 "MoveL"
+                            $ 335 "lp3" "breakAfter"
+                            movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], lp3_p)), a=1.2, v=0.25)
+                            # begin: URCap Program Node
+                            #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                            #   Type: SLIDEKIT
+                            $ 336 "SLIDE: 108.8"
+                            move_slidekit_sync_or_aync(108.8, 500, 500, 500, False, True)
+                            # end: URCap Program Node
+                            $ 337 "Mesurement log"
+                            $ 338 "chk_p≔'Leveling LP_3, cmd=323'"
+                            global chk_p="Leveling LP_3, cmd=323"
+                            $ 339 "Wait: 5.0"
+                            sleep(5.0)
+                            $ 340 "Call Sensor_log_check"
+                            Sensor_log_check()
+                            $ 341 "Wait: 0.5"
+                            sleep(0.5)
+                            $ 342 "write_output_integer_register(18,1)"
+                            write_output_integer_register(18,1)
+                            $ 343 "Wait: 0.5"
+                            sleep(0.5)
+                          else:
+                            $ 344 "ElseIf cmd≟324"
+                            if (cmd == 324):
+                              $ 345 "via_home"
+                              $ 346 "seq_home"
+                              $ 347 "write_output_integer_register(18,0)"
+                              write_output_integer_register(18,0)
+                              $ 348 "Wait: 0.01"
+                              sleep(0.01)
+                              # begin: URCap Program Node
+                              #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                              #   Type: SLIDEKIT
+                              $ 349 "SLIDE: 408.8"
+                              move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                              # end: URCap Program Node
+                              $ 350 "MoveL"
+                              $ 351 "via_lev" "breakAfter"
+                              movel(via_lev_p, a=1.2, v=0.25)
+                              $ 352 "MoveL"
+                              $ 353 "lp4" "breakAfter"
+                              movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], lp4_p)), a=1.2, v=0.25)
+                              $ 354 "Mesurement log"
+                              $ 355 "chk_p≔'Leveling LP_4, cmd=324'"
+                              global chk_p="Leveling LP_4, cmd=324"
+                              $ 356 "Wait: 5.0"
+                              sleep(5.0)
+                              $ 357 "Call Sensor_log_check"
+                              Sensor_log_check()
+                              $ 358 "Wait: 0.5"
+                              sleep(0.5)
+                              $ 359 "write_output_integer_register(18,1)"
+                              write_output_integer_register(18,1)
+                              $ 360 "Wait: 0.5"
+                              sleep(0.5)
+                            end
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+        $ 401 "Z_Axis"
+        $ 402 "If cmd≟400"
+        if (cmd == 400):
+          $ 403 "Wait: 0.01"
+          sleep(0.01)
+          $ 404 "via_p4"
+          $ 405 "seq_home"
+          $ 406 "write_output_integer_register(18,0)"
+          write_output_integer_register(18,0)
+          $ 407 "Wait: 0.01"
+          sleep(0.01)
+          # begin: URCap Program Node
+          #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+          #   Type: SLIDEKIT
+          $ 408 "SLIDE: 408.8"
+          move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+          # end: URCap Program Node
+          $ 409 "MoveL"
+          $ 410 "P_home" "breakAfter"
+          movel(P_home_p, a=1.2, v=0.25)
+          $ 411 "Wait: 0.5"
+          sleep(0.5)
+          $ 412 "write_output_integer_register(18,1)"
+          write_output_integer_register(18,1)
+          $ 422 "Wait: 0.5"
+          sleep(0.5)
+        else:
+          $ 423 "ElseIf cmd≟401"
+          if (cmd == 401):
+            $ 424 "write_output_integer_register(18,0)"
+            write_output_integer_register(18,0)
+            $ 425 "Wait: 0.01"
+            sleep(0.01)
+            $ 426 "Wait: 0.5"
+            sleep(0.5)
+            $ 427 "write_output_integer_register(18,1)"
+            write_output_integer_register(18,1)
+          else:
+            $ 428 "ElseIf cmd≟402"
+            if (cmd == 402):
+              $ 429 "Wait: 0.01"
+              sleep(0.01)
+              $ 430 "via_z_cal_p1"
+              $ 431 "seq"
+              $ 432 "write_output_integer_register(18,0)"
+              write_output_integer_register(18,0)
+              $ 433 "Wait: 0.01"
+              sleep(0.01)
+              # begin: URCap Program Node
+              #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+              #   Type: SLIDEKIT
+              $ 434 "SLIDE: 408.8"
+              move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+              # end: URCap Program Node
+              $ 435 "MoveL"
+              $ 436 "zp1" "breakAfter"
+              movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], zp1_p)), a=1.2, v=0.25)
+              $ 437 "Mesurement log"
+              $ 438 "chk_p≔'Z Axis CAL P1, cmd=402'"
+              global chk_p="Z Axis CAL P1, cmd=402"
+              $ 439 "Wait: 5.0"
+              sleep(5.0)
+              $ 440 "Call Sensor_log_check"
+              Sensor_log_check()
+              $ 441 "Wait: 0.5"
+              sleep(0.5)
+              $ 442 "write_output_integer_register(18,1)"
+              write_output_integer_register(18,1)
+              $ 443 "Wait: 0.5"
+              sleep(0.5)
+            else:
+              $ 444 "ElseIf cmd≟403"
+              if (cmd == 403):
+                $ 445 "Wait: 0.01"
+                sleep(0.01)
+                $ 446 "via_z_cal_p1"
+                $ 447 "seq"
+                $ 448 "write_output_integer_register(18,0)"
+                write_output_integer_register(18,0)
+                $ 449 "Wait: 0.01"
+                sleep(0.01)
+                # begin: URCap Program Node
+                #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+                #   Type: SLIDEKIT
+                $ 450 "SLIDE: 408.8"
+                move_slidekit_sync_or_aync(408.8, 500, 500, 500, False, True)
+                # end: URCap Program Node
+                $ 451 "MoveL"
+                $ 452 "zp_2" "breakAfter"
+                movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], zp_2_p)), a=1.2, v=0.25)
+                $ 453 "Mesurement log"
+                $ 454 "chk_p≔'Z Axis CAL P2, cmd=403'"
+                global chk_p="Z Axis CAL P2, cmd=403"
+                $ 455 "Wait: 5.0"
+                sleep(5.0)
+                $ 456 "Call Sensor_log_check"
+                Sensor_log_check()
+                $ 457 "Wait: 0.5"
+                sleep(0.5)
+                $ 458 "write_output_integer_register(18,1)"
+                write_output_integer_register(18,1)
+                $ 459 "Wait: 0.5"
+                sleep(0.5)
+              end
+            end
+          end
+        end
+        $ 460 "common"
+        $ 461 "If cmd≟1"
+        if (cmd == 1):
+          $ 462 "'home'"
+          # 'home'
+          $ 463 "seq"
+          $ 464 "write_output_integer_register(18,0)"
+          write_output_integer_register(18,0)
+          $ 465 "Wait: 0.01"
+          sleep(0.01)
+          # begin: URCap Program Node
+          #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+          #   Type: SLIDEKIT
+          $ 467 "T_SLIDE: 408.8"
+          move_slidekit_sync_or_aync(408.8, 500, 500, 500, True, True)
+          # end: URCap Program Node
+          $ 468 "MoveL"
+          $ 469 "P_home" "breakAfter"
+          movel(P_home_p, a=1.2, v=0.25)
+          $ 470 "write_output_integer_register(18,1)"
+          write_output_integer_register(18,1)
+          $ 471 "Wait: 0.5"
+          sleep(0.5)
+        else:
+          $ 472 "ElseIf cmd≟2"
+          if (cmd == 2):
+            $ 473 "'From a plane system after multipoint measurement'"
+            # 'From a plane system after multipoint measurement'
+            $ 474 "write_output_integer_register(18,0)"
+            write_output_integer_register(18,0)
+            $ 475 "Calculation script"
+            $ 477 "'Enable only one of 3 or 5 or 10 point scripts'"
+            # 'Enable only one of 3 or 5 or 10 point scripts'
+            $ 479 "Script: point8_linear_axis_485.script"
+            # ============================================================
+            # 10점 측정 Feature 자동 계산기 v1.1
+            # (최소제곱법 기반 평면 피팅 + SlideKit 보정 추가)
+            # ============================================================
+            
+            # ========================================
+            # [1] 센서 스펙 설정 (0~10V = 40~200mm)
+            # ========================================
+            global PI = 3.141592653589793
+            global SENSOR_V_MIN = 0.0
+            global SENSOR_V_MAX = 10.0
+            global SENSOR_MM_MIN = 40.0
+            global SENSOR_MM_MAX = 200.0
+            global SLIDE_POS_SCALE = 1.0
+            
+            # ========================================
+            # [2] 측정값 저장 변수
+            # ========================================
+            global TCP_Z_HEIGHT = 0.0    # mm 단위
+            
+            # --- P1 측정값 ---
+            global P1_X = 0.0
+            global P1_Y = 0.0
+            global P1_SENSOR_V = 0.0
+            global P1_S = 0.0
+            
+            # --- P2 측정값 ---
+            global P2_X = 0.0
+            global P2_Y = 0.0
+            global P2_SENSOR_V = 0.0
+            global P2_S = 0.0
+            
+            # --- P3 측정값 ---
+            global P3_X = 0.0
+            global P3_Y = 0.0
+            global P3_SENSOR_V = 0.0
+            global P3_S = 0.0
+            
+            # --- P4 측정값 ---
+            global P4_X = 0.0
+            global P4_Y = 0.0
+            global P4_SENSOR_V = 0.0
+            global P4_S = 0.0
+            
+            # --- P5 측정값 ---
+            global P5_X = 0.0
+            global P5_Y = 0.0
+            global P5_SENSOR_V = 0.0
+            global P5_S = 0.0
+            
+            # --- P6 측정값 ---
+            global P6_X = 0.0
+            global P6_Y = 0.0
+            global P6_SENSOR_V = 0.0
+            global P6_S = 0.0
+            
+            # --- P7 측정값 ---
+            global P7_X = 0.0
+            global P7_Y = 0.0
+            global P7_SENSOR_V = 0.0
+            global P7_S = 0.0
+            
+            # --- P8 측정값 ---
+            global P8_X = 0.0
+            global P8_Y = 0.0
+            global P8_SENSOR_V = 0.0
+            global P8_S = 0.0
+            
+            # --- P9 측정값 ---
+            global P9_X = 0.0
+            global P9_Y = 0.0
+            global P9_SENSOR_V = 0.0
+            global P9_S = 0.0
+            
+            # --- P10 측정값 ---
+            global P10_X = 0.0
+            global P10_Y = 0.0
+            global P10_SENSOR_V = 0.0
+            global P10_S = 0.0
+            
+            # --- 원점 설정 ---
+            global ORIGIN_X = 0.0
+            global ORIGIN_Y = 0.0
+            global ORIGIN_RZ_DEG = 0.0
+            
+            # --- 결과 저장 변수 ---
+            global RESULT_FEATURE = p[0,0,0,0,0,0]
+            
+            
+            # ========================================
+            # [3] 센서 읽기 함수
+            # ========================================
+            def read_sensor_voltage():
+              local voltage = read_input_integer_register(19)
+              return voltage
+            end
+            
+            def read_sensor_mm():
+              local v = read_sensor_voltage()
+              local mm = voltage_to_mm(v)
+              return mm
+            end
+            
+            
+            # ========================================
+            # [4] 레지스트리값 → mm 변환 함수
+            # ========================================
+            def voltage_to_mm(v):
+              local mm = 0.0
+            
+              if v == 99999:
+                textmsg("DIST SENSOR : --")
+                halt
+              end
+            
+              mm = v / 100.0
+            
+              if (mm >= SENSOR_MM_MIN) and (mm <= SENSOR_MM_MAX):
+                return mm
+              else:
+                textmsg("DIST SENSOR : --")
+                halt
+              end
+            end
+            
+            
+            # ========================================
+            # [5] 포인트 측정 함수
+            # ========================================
+            
+            def get_slide_mm():
+              return get_slidekit_position() * SLIDE_POS_SCALE
+            end
+            
+            def measure_P1():
+              local tcp = get_actual_tcp_pose()
+              P1_S = get_slide_mm()
+              P1_X = tcp[0] * 1000
+              P1_Y = tcp[1] * 1000
+              P1_Z = tcp[2] * 1000
+              P1_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P1 측정 완료: X=", P1_X)
+              textmsg("P1 측정 완료: Y=", P1_Y)
+              textmsg("P1 측정 완료: Z=", P1_Z)
+              textmsg("P1 측정 완료: V=", P1_SENSOR_V)
+              textmsg("P1 측정 완료: Slide(mm)=", P1_S)
+              textmsg("P1 측정 완료: mm=", voltage_to_mm(P1_SENSOR_V))
+            end
+            
+            def measure_P2():
+              local tcp = get_actual_tcp_pose()
+              P2_S = get_slide_mm()
+              P2_X = tcp[0] * 1000
+              P2_Y = tcp[1] * 1000
+              P2_Z = tcp[2] * 1000
+              P2_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P2 측정 완료: X=", P2_X)
+              textmsg("P2 측정 완료: Y=", P2_Y)
+              textmsg("P2 측정 완료: Z=", P2_Z)
+              textmsg("P2 측정 완료: V=", P2_SENSOR_V)
+              textmsg("P2 측정 완료: Slide(mm)=", P2_S)
+              textmsg("P2 측정 완료: mm=", voltage_to_mm(P2_SENSOR_V))
+            end
+            
+            def measure_P3():
+              local tcp = get_actual_tcp_pose()
+              P3_S = get_slide_mm()
+              P3_X = tcp[0] * 1000
+              P3_Y = tcp[1] * 1000
+              P3_Z = tcp[2] * 1000
+              P3_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P3 측정 완료: X=", P3_X)
+              textmsg("P3 측정 완료: Y=", P3_Y)
+              textmsg("P3 측정 완료: Z=", P3_Z)
+              textmsg("P3 측정 완료: V=", P3_SENSOR_V)
+              textmsg("P3 측정 완료: Slide(mm)=", P3_S)
+              textmsg("P3 측정 완료: mm=", voltage_to_mm(P3_SENSOR_V))
+            end
+            
+            def measure_P4():
+              local tcp = get_actual_tcp_pose()
+              P4_S = get_slide_mm()
+              P4_X = tcp[0] * 1000
+              P4_Y = tcp[1] * 1000
+              P4_Z = tcp[2] * 1000
+              P4_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P4 측정 완료: X=", P4_X)
+              textmsg("P4 측정 완료: Y=", P4_Y)
+              textmsg("P4 측정 완료: Z=", P4_Z)
+              textmsg("P4 측정 완료: V=", P4_SENSOR_V)
+              textmsg("P4 측정 완료: Slide(mm)=", P4_S)
+              textmsg("P4 측정 완료: mm=", voltage_to_mm(P4_SENSOR_V))
+            end
+            
+            def measure_P5():
+              local tcp = get_actual_tcp_pose()
+              P5_S = get_slide_mm()
+              P5_X = tcp[0] * 1000
+              P5_Y = tcp[1] * 1000
+              P5_Z = tcp[2] * 1000
+              P5_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P5 측정 완료: X=", P5_X)
+              textmsg("P5 측정 완료: Y=", P5_Y)
+              textmsg("P5 측정 완료: Z=", P5_Z)
+              textmsg("P5 측정 완료: V=", P5_SENSOR_V)
+              textmsg("P5 측정 완료: Slide(mm)=", P5_S)
+              textmsg("P5 측정 완료: mm=", voltage_to_mm(P5_SENSOR_V))
+            end
+            
+            def measure_P6():
+              local tcp = get_actual_tcp_pose()
+              P6_S = get_slide_mm()
+              P6_X = tcp[0] * 1000
+              P6_Y = tcp[1] * 1000
+              P6_Z = tcp[2] * 1000
+              P6_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P6 측정 완료: X=", P6_X)
+              textmsg("P6 측정 완료: Y=", P6_Y)
+              textmsg("P6 측정 완료: Z=", P6_Z)
+              textmsg("P6 측정 완료: V=", P6_SENSOR_V)
+              textmsg("P6 측정 완료: Slide(mm)=", P6_S)
+              textmsg("P6 측정 완료: mm=", voltage_to_mm(P6_SENSOR_V))
+            end
+            
+            def measure_P7():
+              local tcp = get_actual_tcp_pose()
+              P7_S = get_slide_mm()
+              P7_X = tcp[0] * 1000
+              P7_Y = tcp[1] * 1000
+              P7_Z = tcp[2] * 1000
+              P7_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P7 측정 완료: X=", P7_X)
+              textmsg("P7 측정 완료: Y=", P7_Y)
+              textmsg("P7 측정 완료: Z=", P7_Z)
+              textmsg("P7 측정 완료: V=", P7_SENSOR_V)
+              textmsg("P7 측정 완료: Slide(mm)=", P7_S)
+              textmsg("P7 측정 완료: mm=", voltage_to_mm(P7_SENSOR_V))
+            end
+            
+            def measure_P8():
+              local tcp = get_actual_tcp_pose()
+              P8_S = get_slide_mm()
+              P8_X = tcp[0] * 1000
+              P8_Y = tcp[1] * 1000
+              P8_Z = tcp[2] * 1000
+              P8_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P8 측정 완료: X=", P8_X)
+              textmsg("P8 측정 완료: Y=", P8_Y)
+              textmsg("P8 측정 완료: Z=", P8_Z)
+              textmsg("P8 측정 완료: V=", P8_SENSOR_V)
+              textmsg("P8 측정 완료: Slide(mm)=", P8_S)
+              textmsg("P8 측정 완료: mm=", voltage_to_mm(P8_SENSOR_V))
+            end
+            
+            def measure_P9():
+              local tcp = get_actual_tcp_pose()
+              P9_S = get_slide_mm()
+              P9_X = tcp[0] * 1000
+              P9_Y = tcp[1] * 1000
+              P9_Z = tcp[2] * 1000
+              P9_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P9 측정 완료: X=", P9_X)
+              textmsg("P9 측정 완료: Y=", P9_Y)
+              textmsg("P9 측정 완료: Z=", P9_Z)
+              textmsg("P9 측정 완료: V=", P9_SENSOR_V)
+              textmsg("P9 측정 완료: Slide(mm)=", P9_S)
+              textmsg("P9 측정 완료: mm=", voltage_to_mm(P9_SENSOR_V))
+            end
+            
+            def measure_P10():
+              local tcp = get_actual_tcp_pose()
+              P10_S = get_slide_mm()
+              P10_X = tcp[0] * 1000
+              P10_Y = tcp[1] * 1000
+              P10_Z = tcp[2] * 1000
+              P10_SENSOR_V = read_sensor_voltage()
+            
+              textmsg("P10 측정 완료: X=", P10_X)
+              textmsg("P10 측정 완료: Y=", P10_Y)
+              textmsg("P10 측정 완료: Z=", P10_Z)
+              textmsg("P10 측정 완료: V=", P10_SENSOR_V)
+              textmsg("P10 측정 완료: Slide(mm)=", P10_S)
+              textmsg("P10 측정 완료: mm=", voltage_to_mm(P10_SENSOR_V))
+            end
+            
+            
+            # ========================================
+            # [6] 회전행렬 -> rotation vector 계산
+            # ========================================
+            def clamp(v, vmin, vmax):
+              if (v < vmin):
+                return vmin
+              end
+              if (v > vmax):
+                return vmax
+              end
+              return v
+            end
+            
+            def vec_dot(a, b):
+              return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]
+            end
+            
+            def vec_cross(a, b):
+              return [a[1]*b[2] - a[2]*b[1],
+                      a[2]*b[0] - a[0]*b[2],
+                      a[0]*b[1] - a[1]*b[0]]
+            end
+            
+            def vec_norm(v):
+              return sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2])
+            end
+            
+            def vec_normalize(v):
+              local n = vec_norm(v)
+              if (n < 0.000000001):
+                return [0.0, 0.0, 0.0]
+              end
+              return [v[0]/n, v[1]/n, v[2]/n]
+            end
+            
+            def deg2rad(d):
+              return d * PI / 180.0
+            end
+            
+            def rad2deg(r):
+              return r * 180.0 / PI
+            end
+            
+            
+            def rotmat_to_rotvec(r11, r12, r13, r21, r22, r23, r31, r32, r33):
+              local trace = r11 + r22 + r33
+              local cos_theta = clamp((trace - 1.0) / 2.0, -1.0, 1.0)
+              local theta = acos(cos_theta)
+            
+              if (sqrt(theta*theta) < 0.000001):
+                return [0.0, 0.0, 0.0]
+              end
+            
+              if (sqrt((PI - theta)*(PI - theta)) < 0.0001):
+                local xx = sqrt(clamp((r11 + 1.0) / 2.0, 0.0, 1.0))
+                local yy = sqrt(clamp((r22 + 1.0) / 2.0, 0.0, 1.0))
+                local zz = sqrt(clamp((r33 + 1.0) / 2.0, 0.0, 1.0))
+            
+                if (r21 - r12 < 0.0):
+                  zz = -zz
+                end
+                if (r13 - r31 < 0.0):
+                  yy = -yy
+                end
+                if (r32 - r23 < 0.0):
+                  xx = -xx
+                end
+                return [theta * xx, theta * yy, theta * zz]
+              end
+            
+              local s = 2.0 * sin(theta)
+              local kx = (r32 - r23) / s
+              local ky = (r13 - r31) / s
+              local kz = (r21 - r12) / s
+            
+              return [theta * kx, theta * ky, theta * kz]
+            end
+            
+            def plane_to_rotvec(a, b, yaw_deg):
+              local z_axis = vec_normalize([-a, -b, 1.0])
+              local yaw = deg2rad(yaw_deg)
+              local x_ref = [cos(yaw), sin(yaw), 0.0]
+            
+              local dot_xn = vec_dot(x_ref, z_axis)
+              local x_proj = [x_ref[0] - dot_xn*z_axis[0],
+                              x_ref[1] - dot_xn*z_axis[1],
+                              x_ref[2] - dot_xn*z_axis[2]]
+            
+              if (vec_norm(x_proj) < 0.000001):
+                local y_ref = [0.0, 1.0, 0.0]
+                local dot_yn = vec_dot(y_ref, z_axis)
+                x_proj = [y_ref[0] - dot_yn*z_axis[0],
+                          y_ref[1] - dot_yn*z_axis[1],
+                          y_ref[2] - dot_yn*z_axis[2]]
+              end
+            
+              local x_axis = vec_normalize(x_proj)
+              local y_axis = vec_normalize(vec_cross(z_axis, x_axis))
+            
+              local r11 = x_axis[0]
+              local r12 = y_axis[0]
+              local r13 = z_axis[0]
+            
+              local r21 = x_axis[1]
+              local r22 = y_axis[1]
+              local r23 = z_axis[1]
+            
+              local r31 = x_axis[2]
+              local r32 = y_axis[2]
+              local r33 = z_axis[2]
+            
+              return rotmat_to_rotvec(r11, r12, r13, r21, r22, r23, r31, r32, r33)
+            end
+            
+            # ========================================
+            # [6] Feature 계산 함수 (10점 최소제곱법)
+            # ========================================
+            def calculate_feature():
+            
+              # 전압 → 표면 Z 변환
+              local Z1 = TCP_Z_HEIGHT - voltage_to_mm(P1_SENSOR_V)
+              local Z2 = TCP_Z_HEIGHT - voltage_to_mm(P2_SENSOR_V)
+              local Z3 = TCP_Z_HEIGHT - voltage_to_mm(P3_SENSOR_V)
+              local Z4 = TCP_Z_HEIGHT - voltage_to_mm(P4_SENSOR_V)
+              local Z5 = TCP_Z_HEIGHT - voltage_to_mm(P5_SENSOR_V)
+              local Z6 = TCP_Z_HEIGHT - voltage_to_mm(P6_SENSOR_V)
+              local Z7 = TCP_Z_HEIGHT - voltage_to_mm(P7_SENSOR_V)
+              local Z8 = TCP_Z_HEIGHT - voltage_to_mm(P8_SENSOR_V)
+              local Z9 = TCP_Z_HEIGHT - voltage_to_mm(P9_SENSOR_V)
+              local Z10 = TCP_Z_HEIGHT - voltage_to_mm(P10_SENSOR_V)
+            
+              # 최소제곱법 계수 계산
+              local n = 8
+              local sum_x = P1_X + P2_X + P3_X + P4_X + P5_X + P6_X + P7_X + P8_X
+              local sum_y = P1_Y + P2_Y + P3_Y + P4_Y + P5_Y + P6_Y + P7_Y + P8_Y
+              local sum_z = Z1 + Z2 + Z3 + Z4 + Z5 + Z6 + Z7 + Z8
+            
+              local sum_xx = P1_X*P1_X + P2_X*P2_X + P3_X*P3_X + P4_X*P4_X + P5_X*P5_X + P6_X*P6_X + P7_X*P7_X + P8_X*P8_X
+              local sum_yy = P1_Y*P1_Y + P2_Y*P2_Y + P3_Y*P3_Y + P4_Y*P4_Y + P5_Y*P5_Y + P6_Y*P6_Y + P7_Y*P7_Y + P8_Y*P8_Y
+              local sum_xy = P1_X*P1_Y + P2_X*P2_Y + P3_X*P3_Y + P4_X*P4_Y + P5_X*P5_Y + P6_X*P6_Y + P7_X*P7_Y + P8_X*P8_Y
+              local sum_xz = P1_X*Z1 + P2_X*Z2 + P3_X*Z3 + P4_X*Z4 + P5_X*Z5 + P6_X*Z6 + P7_X*Z7 + P8_X*Z8
+              local sum_yz = P1_Y*Z1 + P2_Y*Z2 + P3_Y*Z3 + P4_Y*Z4 + P5_Y*Z5 + P6_Y*Z6 + P7_Y*Z7 + P8_Y*Z8
+            
+              # 3x3 행렬식 계산 (Cramer's Rule)
+              local det = sum_xx * (sum_yy * n - sum_y * sum_y)
+                        - sum_xy * (sum_xy * n - sum_y * sum_x)
+                        + sum_x * (sum_xy * sum_y - sum_yy * sum_x)
+            
+              # 평면 계수 a, b, c 계산 (z = a*x + b*y + c)
+              local det_a = sum_xz * (sum_yy * n - sum_y * sum_y)
+                          - sum_xy * (sum_yz * n - sum_y * sum_z)
+                          + sum_x * (sum_yz * sum_y - sum_yy * sum_z)
+              local a = det_a / det
+            
+              local det_b = sum_xx * (sum_yz * n - sum_y * sum_z)
+                          - sum_xz * (sum_xy * n - sum_y * sum_x)
+                          + sum_x * (sum_xy * sum_z - sum_yz * sum_x)
+              local b = det_b / det
+            
+              local det_c = sum_xx * (sum_yy * sum_z - sum_yz * sum_y)
+                          - sum_xy * (sum_xy * sum_z - sum_yz * sum_x)
+                          + sum_xz * (sum_xy * sum_y - sum_yy * sum_x)
+              local c = det_c / det
+            
+              local coeff_linear = (Z10 - Z9) / (P10_S - P9_S)
+              coefficient = coeff_linear
+            
+              # 회전각 계산
+              # local rx_rad = atan(b)
+              # local ry_rad = -atan(a)
+              # local rz_rad = d2r(ORIGIN_RZ_DEG)
+            
+              # 원점 Z 계산
+              local origin_z_mm = a * ORIGIN_X + b * ORIGIN_Y + c
+              local rv = plane_to_rotvec(a, b, ORIGIN_RZ_DEG)
+            
+              # 결과 저장 (mm → m)
+              RESULT_FEATURE = p[ORIGIN_X/1000, ORIGIN_Y/1000, origin_z_mm/1000, rv[0], rv[1], rv[2]]
+            
+              textmsg("Feature 계산 완료!")
+              textmsg("Origin Z (mm)=", origin_z_mm)
+              textmsg("Rx (rad)=", rv[0])
+              textmsg("Ry (rad)=", rv[1])
+              textmsg("Rz (rad)=", rv[2])
+            
+              return RESULT_FEATURE
+            end
+            
+            
+            # ========================================
+            # [7] 설정 함수
+            # ========================================
+            
+            def set_origin(x, y, rz_deg):
+              ORIGIN_X = x
+              ORIGIN_Y = y
+              ORIGIN_RZ_DEG = rz_deg
+            end
+            
+            def set_origin_from_P1():
+              ORIGIN_X = P1_X
+              ORIGIN_Y = P1_Y
+            end
+            
+            def set_tcp_height(z_mm):
+              TCP_Z_HEIGHT = z_mm
+            end
+            
+            def set_sensor_spec(v_min, v_max, mm_min, mm_max):
+              SENSOR_V_MIN = v_min
+              SENSOR_V_MAX = v_max
+              SENSOR_MM_MIN = mm_min
+              SENSOR_MM_MAX = mm_max
+            end
+            
+            def get_result_feature():
+              return RESULT_FEATURE
+            end
+            
+            # ============================================================
+            # 끝
+            # ============================================================
+            
+            $ 482 "Check the Octagonal upper measurement point"
+            $ 484 "Call way"
+            way()
+            $ 486 "result≔calculate_feature()"
+            global result=calculate_feature()
+            $ 487 "result[2]=0"
+            result[2]=0
+            $ 488 "var_2≔result"
+            global var_2=result
+            $ 489 "Wait: 0.01"
+            sleep(0.01)
+            $ 490 "Script: PLANE _CON.SCRIPT"
+            calculate_feature()
+            
+                      # 1. 현재 설정된 SPK 평면의 원래 위치 정보를 변수에 담습니다.
+                      # (사용자가 설치 탭에서 수동으로 맞춘 안전한 위치 기준)
+                      #current_spk = SPK
+                      #local spk1 = rpy2rotvec([(RESULT_FEATURE[3]), (RESULT_FEATURE[4]), (RESULT_FEATURE[5])])
+            
+                      # 2. 기울기(RX, RY)만 RESULT_FEATURE에서 가져와서 다시 조합합니다.
+                      # RESULT_FEATURE[3]은 RX, [4]는 RY입니다.
+                      # SPK = p[current_spk[0], current_spk[1], current_spk[2], RESULT_FEATURE[3], RESULT_FEATURE[4], RESULT_FEATURE[5]]
+            
+            
+                      local cx = (lp1_p[0] + lp2_p[0] + lp3_p[0] + lp4_p[0]) / 4.0
+                      local cy = (lp1_p[1] + lp2_p[1] + lp3_p[1] + lp4_p[1]) / 4.0
+                      local crx = (lp1_p[3] + lp2_p[3] + lp3_p[3] + lp4_p[3]) / 4.0
+                      local cry = (lp1_p[4] + lp2_p[4] + lp3_p[4] + lp4_p[4]) / 4.0
+                      local crz = (lp1_p[5] + lp2_p[5] + lp3_p[5] + lp4_p[5]) / 4.0
+            
+                      local origin_spk = p[cx,cy,0,crx,cry,crz]
+                      global INV_ORIGIN = pose_inv(origin_spk)
+            
+                      #local spk1 = rpy2rotvec([(RESULT_FEATURE[3]), (RESULT_FEATURE[4]), (RESULT_FEATURE[5])])
+            
+                      # 2. 기울기(RX, RY)만 RESULT_FEATURE에서 가져와서 다시 조합합니다.
+                      # RESULT_FEATURE[3]은 RX, [4]는 RY입니다.
+                      #global SPK = p[cx, cy, 0, RESULT_FEATURE[3], RESULT_FEATURE[4], RESULT_FEATURE[5]]
+                      global SPK = p[0, 0, 0, RESULT_FEATURE[3], RESULT_FEATURE[4], RESULT_FEATURE[5]]
+            
+                      global LP1_fixed = pose_trans(SPK, pose_trans(INV_ORIGIN, lp1_p))
+                      global LP2_fixed = pose_trans(SPK, pose_trans(INV_ORIGIN, lp2_p))
+                      global LP3_fixed = pose_trans(SPK, pose_trans(INV_ORIGIN, lp3_p))
+                      global LP4_fixed = pose_trans(SPK, pose_trans(INV_ORIGIN, lp4_p))
+            $ 491 "MoveL"
+            $ 492 "P_home" "breakAfter"
+            movel(P_home_p, a=1.2, v=0.25)
+            # begin: URCap Program Node
+            #   Source: SLIDEKIT 2.0, 2.1.3, Ewellix Switzerland AG - A Schaeffler Company
+            #   Type: SLIDEKIT
+            $ 493 "T_SLIDE: 408.8"
+            move_slidekit_sync_or_aync(408.8, 500, 500, 500, True, True)
+            # end: URCap Program Node
+            $ 494 "write_output_integer_register(18,1)"
+            write_output_integer_register(18,1)
+            $ 495 "Wait: 0.5"
+            sleep(0.5)
+          end
+        end
+        $ 805 "old_num≔num"
+        global old_num=num
+        $ 806 "slidekit_dist≔get_slidekit_position()"
+        global slidekit_dist=get_slidekit_position()
+        $ 807 "write_output_integer_register(19,slidekit_dist)"
+        write_output_integer_register(19,slidekit_dist)
+      end
+    end
+  end
+end

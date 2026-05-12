@@ -1,0 +1,40 @@
+          global SENSOR_V_MIN_2 = 0.0
+          global SENSOR_V_MAX_2 = 10.0
+          global SENSOR_MM_MIN_2 = 40.0
+          global SENSOR_MM_MAX_2 = 200.0          
+
+	   global LP1_fixed = p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000]
+          global LP2_fixed = p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000]
+          global LP3_fixed = p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000]
+          global LP4_fixed = p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000]
+
+ def read_sensor_vol():
+            local cnt = 0
+            local sum = 0
+            local vol = 0
+            while(cnt < 30) :
+              sum = sum + get_standard_analog_in(0)
+              sleep(0.01)
+              cnt = cnt + 1
+            end
+            vol = sum / 30
+            return vol
+          end
+          
+          def vol_to_mm(v):
+            local mm = (v - SENSOR_V_MIN_2) * (SENSOR_MM_MAX_2 - SENSOR_MM_MIN_2) / (SENSOR_V_MAX_2 - SENSOR_V_MIN_2) + SENSOR_MM_MIN_2
+            return mm
+          end
+
+
+
+def get_tcp_pose(n):
+             textmsg("Leveling Position ", n)
+    	local tcp = get_actual_tcp_pose()
+             local z_sensor = read_sensor_vol()
+    	textmsg("POSE X : ", tcp[0] * 1000)
+	textmsg("POSE Y : ", tcp[1] * 1000)
+            textmsg("POSE Z : ", tcp[2] * 1000)
+	textmsg("SENSOR Z : ", vol_to_mm(z_sensor))
+end
+		

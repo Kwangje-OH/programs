@@ -1,0 +1,498 @@
+ Program
+   Variables Setup
+   BeforeStart
+     initial
+       num≔0
+       cmd≔read_input_integer_register(20)
+       LP_fixed≔p[0,0,0,0,0,0]
+       target_check≔read_output_integer_register(17)
+       coefficient≔0.0
+       old_num≔cmd
+       z_axis≔0
+       slide_dis≔0
+       snap_wait≔2
+       del_stm≔get_actual_tcp_pose()
+     measure_before
+       Script: analog_mirroring.script
+       Script: get_pose_func.script
+       chk_p≔"0"
+   Robot Program
+     'MoveJ'
+     Loop
+       timer_1: 초기화
+       timer_1: 시작
+       cmd≔read_input_integer_register(18)
+       num≔read_input_integer_register(20)
+       z_axis≔read_input_integer_register(19)
+       target_check≔read_output_integer_register(17)
+       sync()
+       If num≠old_num
+         flatness
+           If cmd≟100
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 P_home
+               'SLIDE: 0'
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟101
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 'fp_via'
+                 P_home
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟102
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 'via_flat'
+                 F_top
+               'Mesurement log'
+               sleep(snap_wait)
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟103
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 'via_flat'
+                 F_bottom
+               'Mesurement log'
+               write_output_integer_register(18,1)
+               Wait: 0.5
+         wabble
+           If cmd≟200
+             Wait: 0.01
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 P_home
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟201
+             Wait: 0.01
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 via_wob
+                 wobble_p
+               Mesurement log
+                 chk_p≔"Wobble, cmd=201"
+                 Wait: 5.0
+                 Call Sensor_log_check
+                 Wait: 0.5
+               sleep(snap_wait)
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟202
+             Wait: 0.01
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 via_wob
+                 wobble_p
+               'Mesurement log'
+               sleep(snap_wait)
+               write_output_integer_register(18,1)
+               Wait: 0.5
+         leveling
+           If cmd≟300
+             Wait: 0.01
+             via_home
+               seq_home
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   lev_via
+                   P_home
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+           ElseIf cmd≟301
+             Wait: 0.01
+           ElseIf cmd≟302
+             Wait: 0.01
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 Waypoint_1
+                 lp1
+                 'Wait: 5.0'
+                 'get_tcp_pose(1)'
+               'Mesurement log'
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟303
+             Wait: 0.01
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               'linear_compensated_pose(lp2)'
+               linear_compensated_pose(lp2)
+               MoveL
+                 If coefficient ≟ 0
+                   lp2
+                 Else
+                   LP_fixed
+                 'Wait: 1.0'
+               Wait: 0.5
+               SLIDE: 108.8
+               'Wait: 5.0'
+               'get_tcp_pose(2)'
+               'Mesurement log'
+               'lp2_back'
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟304
+             Wait: 0.01
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 108.8
+               linear_compensated_pose(lp3)
+               MoveL
+                 If coefficient ≟ 0
+                   lp3
+                 Else
+                   LP_fixed
+                 'Wait: 5.0'
+                 'get_tcp_pose(3)'
+               'Mesurement log'
+               'MoveL'
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟305
+             Wait: 0.01
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               SLIDE: 408.8
+               MoveL
+                 Waypoint_2
+                 lp4
+                 'Wait: 5.0'
+                 'get_tcp_pose(4)'
+               'Mesurement log'
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           'ElseIf cmd≟306'
+           'ElseIf cmd≟307'
+           ElseIf cmd≟320
+             via_home
+               seq_home
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   via_lev
+                 MoveL
+                   P_home
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+           ElseIf cmd≟321
+             via_p1
+               seq_home
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 'MoveL'
+                 MoveL
+                   P_home
+                 write_output_integer_register(18,1)
+               seq
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   via_lev
+                 MoveL
+                   lp1
+                 Mesurement log
+                   chk_p≔"Leveling LP_1, cmd=321"
+                   Wait: 5.0
+                   Call Sensor_log_check
+                   Wait: 0.5
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+           ElseIf cmd≟322
+             via_p2
+               seq_home
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   via_lev
+                 MoveL
+                   P_home
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+               seq
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 MoveJ
+                   via_lev
+                 MoveL
+                   lp2
+                 SLIDE: 108.8
+                 Mesurement log
+                   chk_p≔"Leveling LP_2, cmd=322"
+                   Wait: 5.0
+                   Call Sensor_log_check
+                   Wait: 0.5
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+           ElseIf cmd≟323
+             via_p3
+               seq_home
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   via_lev
+                 MoveL
+                   P_home
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+               seq
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 MoveL
+                   via_lev
+                 MoveL
+                   lp3
+                 SLIDE: 108.8
+                 Mesurement log
+                   chk_p≔"Leveling LP_3, cmd=323"
+                   Wait: 5.0
+                   Call Sensor_log_check
+                   Wait: 0.5
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+           ElseIf cmd≟324
+             via_home
+               seq_home
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   via_lev
+                 MoveL
+                   lp4
+                 Mesurement log
+                   chk_p≔"Leveling LP_4, cmd=324"
+                   Wait: 5.0
+                   Call Sensor_log_check
+                   Wait: 0.5
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+           'ElseIf cmd≟325'
+           'ElseIf cmd≟326'
+         Z_Axis
+           If cmd≟400
+             Wait: 0.01
+             via_p4
+               seq_home
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   P_home
+                 Wait: 0.5
+                 write_output_integer_register(18,1)
+               'seq'
+               Wait: 0.5
+           ElseIf cmd≟401
+             write_output_integer_register(18,0)
+             Wait: 0.01
+             Wait: 0.5
+             write_output_integer_register(18,1)
+           ElseIf cmd≟402
+             Wait: 0.01
+             via_z_cal_p1
+               seq
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   zp1
+                 Mesurement log
+                   chk_p≔"Z Axis CAL P1, cmd=402"
+                   Wait: 5.0
+                   Call Sensor_log_check
+                   Wait: 0.5
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+           ElseIf cmd≟403
+             Wait: 0.01
+             via_z_cal_p1
+               seq
+                 write_output_integer_register(18,0)
+                 Wait: 0.01
+                 SLIDE: 408.8
+                 MoveL
+                   zp_2
+                 Mesurement log
+                   chk_p≔"Z Axis CAL P2, cmd=403"
+                   Wait: 5.0
+                   Call Sensor_log_check
+                   Wait: 0.5
+                 write_output_integer_register(18,1)
+                 Wait: 0.5
+         common
+           If cmd≟1
+             'home'
+             seq
+               write_output_integer_register(18,0)
+               Wait: 0.01
+               'Popup: 1'
+               T_SLIDE: 408.8
+               MoveL
+                 P_home
+               write_output_integer_register(18,1)
+               Wait: 0.5
+           ElseIf cmd≟2
+             'From a plane system after multipoint measurement'
+             write_output_integer_register(18,0)
+             Calculation script
+               'Script: UR_calculate2222.script'
+               'Enable only one of 3 or 5 or 10 point scripts'
+               'Script: point10_linear_axis_485.script'
+               Script: point8_linear_axis_485.script
+               'Script: point5_feature_create_auto_vtomm(260320).script'
+               'Script: point3_feature_create_auto_vtomm(260320).script'
+             Check the Octagonal upper measurement point
+               'set_tcp_height(-150)'
+               Call way
+               'set_origin_from_P1()'
+               result≔calculate_feature()
+               result[2]=0
+               var_2≔result
+               Wait: 0.01
+               Script: PLANE _CON.SCRIPT
+             MoveL
+               P_home
+             T_SLIDE: 408.8
+             write_output_integer_register(18,1)
+             Wait: 0.5
+           'ElseIf cmd≟3'
+         'Mesurement & ETC'
+         old_num≔num
+         slidekit_dist≔get_slidekit_position()
+         write_output_integer_register(19,slidekit_dist)
+   Sensor_log_check
+     sleep(0.1)
+     Script: DIST_SENSOR_DATA_LOG.script
+   way
+     3Point check (always open)
+       SLIDE: 408.8
+       Wait: 0.5
+       MoveL
+         Pt1
+         'PM1_Std_Pt1'
+         'PM2_Std_Pt1'
+       Wait: 5.0
+       measure_P1()
+       Wait: 1.0
+       MoveL
+         Pt2
+         'PM1_Pt2'
+         'PM2_Pt2'
+         'point2'
+       Wait: 5.0
+       measure_P2()
+       Wait: 1.0
+       Wait: 0.5
+       MoveL
+         Pt3
+         'PM1_Pt3'
+         'PM2_Pt3'
+         'point3'
+       Wait: 5.0
+       measure_P3()
+       Wait: 1.0
+       'MoveL'
+     5 point check (2 points add)
+       MoveL
+         Pt4
+         'PM1_Pt4'
+         'PM2_Pt4'
+         'point4'
+       Wait: 5.0
+       measure_P4()
+       Wait: 1.0
+       'MoveL'
+       MoveL
+         Pt5
+         'PM1_Pt5'
+         'PM2_Pt5'
+         'point5'
+       Wait: 5.0
+       measure_P5()
+       Wait: 1.0
+       'MoveL'
+     10 point check (5points add)
+       MoveL
+         Pt6
+         'PM1_Pt6'
+         'PM2_Pt6'
+         'SLIDE: 282.3'
+       Wait: 5.0
+       measure_P6()
+       Wait: 1.0
+       MoveL
+         Pt7
+         'PM1_Pt7'
+         'PM2_Pt7'
+       Wait: 5.0
+       measure_P7()
+       Wait: 1.0
+       MoveL
+         'SLIDE: 108.8'
+         Pt8
+         'Script'
+         'PM1_Pt8'
+         'PM2_Pt8'
+       Wait: 5.0
+       measure_P8()
+       Wait: 1.0
+       MoveL
+         Pt9
+         'PM1_Pt9'
+         'PM2_Pt9'
+       Wait: 5.0
+       measure_P9()
+       Wait: 1.0
+       MoveL
+         SLIDE: 108.8
+         Pt10
+         'PM1_Pt10'
+         'PM2_Pt10'
+       Wait: 5.0
+       measure_P10()
+       Wait: 1.0
+       MoveL
+         SLIDE: 408.8
+         Pt3
+         'PM2_Way_via1'
+         'PM2_Pt3'
+         'PM1_Way_via1'
+         'PM1_Pt3'

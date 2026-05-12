@@ -1,0 +1,31 @@
+# 1. Current robot pose and coordinate calculation in mm
+current_p = get_actual_tcp_pose()
+pos_x = current_p[0] * 1000
+pos_y = current_p[1] * 1000
+
+# 2. Read displacement sensor value from integer register 19
+#    4000 = 40.00mm, 12345 = 123.45mm, 99999 = invalid
+reg_raw = read_input_integer_register(19)
+
+# 3. Distance calculation and range check, valid range: 40~200mm
+if reg_raw == 99999:
+    h_msg = "--"
+else:
+    calc_h = reg_raw / 100.0
+
+    if (calc_h >= 40.0) and (calc_h <= 200.0):
+        h_msg = to_str(calc_h)
+    else:
+        h_msg = "--"
+    end
+end
+
+# 4. Combine data into one string
+# Format: [Name] X:00 Y:00 REG19:00000 H:00mm
+msg = "ID:" + to_str(chk_p)
+msg = msg + " X:" + to_str(pos_x)
+msg = msg + " Y:" + to_str(pos_y)
+msg = msg + " H:" + h_msg + "mm"
+
+# 5. Final log output
+textmsg("SCAN_DATA: ", msg)

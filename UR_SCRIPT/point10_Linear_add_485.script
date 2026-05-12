@@ -1,0 +1,460 @@
+# ============================================================
+# 10점 측정 Feature 자동 계산기 v1.0
+# (최소제곱법 기반 평면 피팅)
+# ============================================================
+
+
+
+# ========================================
+# [3] 센서 읽기 함수
+# ========================================
+
+def read_sensor_voltage():
+  local voltage = read_input_integer_register(19)
+  return voltage
+end
+
+def read_sensor_mm():
+  local v = read_sensor_voltage()
+  local mm = voltage_to_mm(v)
+  return mm
+end
+
+
+# ========================================
+# [4] 레지스트리값 → mm 변환 함수
+# ========================================
+
+def voltage_to_mm(v):
+  local mm = 0.0
+
+  if v == 99999:
+    textmsg("DIST SENSOR : --")
+    halt
+  end
+
+  mm = v / 100.0
+
+  if (mm >= SENSOR_MM_MIN) and (mm <= SENSOR_MM_MAX):
+    return mm
+  else:
+    textmsg("DIST SENSOR : --")
+    halt
+  end
+end
+
+
+# ========================================
+# [5] 포인트 측정 함수
+# ========================================
+
+def measure_P1():
+  local tcp = get_actual_tcp_pose()
+  P1_X = tcp[0] * 1000
+  P1_Y = tcp[1] * 1000
+  P1_Z = tcp[2] * 1000
+  P1_L = get_slidekit_position()
+  P1_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P1 측정 완료: X=", P1_X)
+  textmsg("P1 측정 완료: Y=", P1_Y)
+  textmsg("P1 측정 완료: Z=", P1_Z)
+  textmsg("P1 측정 완료: L=", P1_L)
+  textmsg("P1 측정 완료: mm=", voltage_to_mm(P1_SENSOR_V))
+end
+
+def measure_P2():
+  local tcp = get_actual_tcp_pose()
+  P2_X = tcp[0] * 1000
+  P2_Y = tcp[1] * 1000
+  P2_Z = tcp[2] * 1000
+  P2_L = get_slidekit_position()
+  P2_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P2 측정 완료: X=", P2_X)
+  textmsg("P2 측정 완료: Y=", P2_Y)
+  textmsg("P2 측정 완료: Z=", P2_Z)
+  textmsg("P2 측정 완료: L=", P2_L)
+  textmsg("P2 측정 완료: mm=", voltage_to_mm(P2_SENSOR_V))
+end
+
+def measure_P3():
+  local tcp = get_actual_tcp_pose()
+  P3_X = tcp[0] * 1000
+  P3_Y = tcp[1] * 1000
+  P3_Z = tcp[2] * 1000
+  P3_L = get_slidekit_position()
+  P3_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P3 측정 완료: X=", P3_X)
+  textmsg("P3 측정 완료: Y=", P3_Y)
+  textmsg("P3 측정 완료: Z=", P3_Z)
+  textmsg("P3 측정 완료: L=", P3_L)
+  textmsg("P3 측정 완료: mm=", voltage_to_mm(P3_SENSOR_V))
+end
+
+def measure_P4():
+  local tcp = get_actual_tcp_pose()
+  P4_X = tcp[0] * 1000
+  P4_Y = tcp[1] * 1000
+  P4_Z = tcp[2] * 1000
+  P4_L = get_slidekit_position()
+  P4_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P4 측정 완료: X=", P4_X)
+  textmsg("P4 측정 완료: Y=", P4_Y)
+  textmsg("P4 측정 완료: Z=", P4_Z)
+  textmsg("P4 측정 완료: L=", P4_L)
+  textmsg("P4 측정 완료: mm=", voltage_to_mm(P4_SENSOR_V))
+end
+
+def measure_P5():
+  local tcp = get_actual_tcp_pose()
+  P5_X = tcp[0] * 1000
+  P5_Y = tcp[1] * 1000
+  P5_Z = tcp[2] * 1000
+  P5_L = get_slidekit_position()
+  P5_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P5 측정 완료: X=", P5_X)
+  textmsg("P5 측정 완료: Y=", P5_Y)
+  textmsg("P5 측정 완료: Z=", P5_Z)
+  textmsg("P5 측정 완료: L=", P5_L)
+  textmsg("P5 측정 완료: mm=", voltage_to_mm(P5_SENSOR_V))
+end
+
+def measure_P6():
+  local tcp = get_actual_tcp_pose()
+  P6_X = tcp[0] * 1000
+  P6_Y = tcp[1] * 1000
+  P6_Z = tcp[2] * 1000
+  P6_L = get_slidekit_position()
+  P6_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P6 측정 완료: X=", P6_X)
+  textmsg("P6 측정 완료: Y=", P6_Y)
+  textmsg("P6 측정 완료: Z=", P6_Z)
+  textmsg("P6 측정 완료: L=", P6_L)
+  textmsg("P6 측정 완료: mm=", voltage_to_mm(P6_SENSOR_V))
+end
+
+def measure_P7():
+  local tcp = get_actual_tcp_pose()
+  P7_X = tcp[0] * 1000
+  P7_Y = tcp[1] * 1000
+  P7_Z = tcp[2] * 1000
+  P7_L = get_slidekit_position()
+  P7_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P7 측정 완료: X=", P7_X)
+  textmsg("P7 측정 완료: Y=", P7_Y)
+  textmsg("P7 측정 완료: Z=", P7_Z)
+  textmsg("P7 측정 완료: L=", P7_L)
+  textmsg("P7 측정 완료: mm=", voltage_to_mm(P7_SENSOR_V))
+end
+
+def measure_P8():
+  local tcp = get_actual_tcp_pose()
+  P8_X = tcp[0] * 1000
+  P8_Y = tcp[1] * 1000
+  P8_Z = tcp[2] * 1000
+  P8_L = get_slidekit_position()
+  P8_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P8 측정 완료: X=", P8_X)
+  textmsg("P8 측정 완료: Y=", P8_Y)
+  textmsg("P8 측정 완료: Z=", P8_Z)
+  textmsg("P8 측정 완료: L=", P8_L)
+  textmsg("P8 측정 완료: mm=", voltage_to_mm(P8_SENSOR_V))
+end
+
+def measure_P9():
+  local tcp = get_actual_tcp_pose()
+  P9_X = tcp[0] * 1000
+  P9_Y = tcp[1] * 1000
+  P9_Z = tcp[2] * 1000
+  P9_L = get_slidekit_position()
+  P9_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P9 측정 완료: X=", P9_X)
+  textmsg("P9 측정 완료: Y=", P9_Y)
+  textmsg("P9 측정 완료: Z=", P9_Z)
+  textmsg("P9 측정 완료: L=", P9_L)
+  textmsg("P9 측정 완료: mm=", voltage_to_mm(P9_SENSOR_V))
+end
+
+def measure_P10():
+  local tcp = get_actual_tcp_pose()
+  P10_X = tcp[0] * 1000
+  P10_Y = tcp[1] * 1000
+  P10_Z = tcp[2] * 1000
+  P10_L = get_slidekit_position()
+  P10_SENSOR_V = read_sensor_voltage()
+
+  textmsg("P10 측정 완료: X=", P10_X)
+  textmsg("P10 측정 완료: Y=", P10_Y)
+  textmsg("P10 측정 완료: Z=", P10_Z)
+  textmsg("P10 측정 완료: L=", P10_L)
+  textmsg("P10 측정 완료: mm=", voltage_to_mm(P10_SENSOR_V))
+end
+
+# ========================================
+# [6] 회전행렬 -> rotation vector 계산
+# ========================================
+def clamp(v, vmin, vmax):
+  if (v < vmin):
+    return vmin
+  end
+  if (v > vmax):
+    return vmax
+  end
+  return v
+end  
+def vec_dot(a, b):
+  return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]
+end
+def vec_cross(a, b):
+  return [a[1]*b[2] - a[2]*b[1],
+          a[2]*b[0] - a[0]*b[2],
+          a[0]*b[1] - a[1]*b[0]]
+end
+def vec_norm(v):
+  return sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2])
+end
+def vec_normalize(v):
+  local n = vec_norm(v)
+  if (n < 0.000000001):
+    return [0.0, 0.0, 0.0]
+  end
+  return [v[0]/n, v[1]/n, v[2]/n]
+end
+def deg2rad(d):
+  return d * PI / 180.0
+end
+def rad2deg(r):
+  return r * 180.0 / PI
+end
+
+def rotmat_to_rotvec(r11, r12, r13, r21, r22, r23, r31, r32, r33):
+  local trace = r11 + r22 + r33
+  local cos_theta = clamp((trace - 1.0) / 2.0, -1.0, 1.0)
+  local theta = acos(cos_theta)
+  if (sqrt(theta*theta) < 0.000001):
+    return [0.0, 0.0, 0.0]
+  end
+  if (sqrt((PI - theta)*(PI - theta)) < 0.0001):
+    local xx = sqrt(clamp((r11 + 1.0) / 2.0, 0.0, 1.0))
+    local yy = sqrt(clamp((r22 + 1.0) / 2.0, 0.0, 1.0))
+    local zz = sqrt(clamp((r33 + 1.0) / 2.0, 0.0, 1.0))
+    if (r21 - r12 < 0.0):
+      zz = -zz
+    end
+    if (r13 - r31 < 0.0):
+      yy = -yy
+    end
+    if (r32 - r23 < 0.0):
+      xx = -xx
+    end
+    return [theta * xx, theta * yy, theta * zz]
+  end
+  local s = 2.0 * sin(theta)
+  local kx = (r32 - r23) / s
+  local ky = (r13 - r31) / s
+  local kz = (r21 - r12) / s
+  return [theta * kx, theta * ky, theta * kz]
+end
+def plane_to_rotvec(a, b, yaw_deg):
+  local z_axis = vec_normalize([-a, -b, 1.0])
+  local yaw = deg2rad(yaw_deg)
+  local x_ref = [cos(yaw), sin(yaw), 0.0]
+  local dot_xn = vec_dot(x_ref, z_axis)
+  local x_proj = [x_ref[0] - dot_xn*z_axis[0], 
+                  x_ref[1] - dot_xn*z_axis[1], 
+                  x_ref[2] - dot_xn*z_axis[2]]
+  if (vec_norm(x_proj) < 0.000001):
+    local y_ref = [0.0, 1.0, 0.0]
+    local dot_yn = vec_dot(y_ref, z_axis)
+    x_proj = [y_ref[0] - dot_yn*z_axis[0], 
+              y_ref[1] - dot_yn*z_axis[1], 
+              y_ref[2] - dot_yn*z_axis[2]]
+  end
+  local x_axis = vec_normalize(x_proj)
+  local y_axis = vec_normalize(vec_cross(z_axis, x_axis))
+  local r11 = x_axis[0]
+  local r12 = y_axis[0]
+  local r13 = z_axis[0]
+  local r21 = x_axis[1]
+  local r22 = y_axis[1]
+  local r23 = z_axis[1]
+  local r31 = x_axis[2]
+  local r32 = y_axis[2]
+  local r33 = z_axis[2]
+  return rotmat_to_rotvec(r11, r12, r13, r21, r22, r23, r31, r32, r33)
+end
+
+# ========================================
+# [6] Feature 계산 함수 (10점 최소제곱법)
+# ========================================
+
+def calculate_feature():
+ 
+  local Z1 = TCP_Z_HEIGHT - voltage_to_mm(P1_SENSOR_V)
+  local Z2 = TCP_Z_HEIGHT - voltage_to_mm(P2_SENSOR_V)
+  local Z3 = TCP_Z_HEIGHT - voltage_to_mm(P3_SENSOR_V)
+  local Z4 = TCP_Z_HEIGHT - voltage_to_mm(P4_SENSOR_V)
+  local Z5 = TCP_Z_HEIGHT - voltage_to_mm(P5_SENSOR_V)
+  local Z6 = TCP_Z_HEIGHT - voltage_to_mm(P6_SENSOR_V)
+  local Z7 = TCP_Z_HEIGHT - voltage_to_mm(P7_SENSOR_V)
+  local Z8 = TCP_Z_HEIGHT - voltage_to_mm(P8_SENSOR_V)
+  local Z9 = TCP_Z_HEIGHT - voltage_to_mm(P9_SENSOR_V)
+  local Z10 = TCP_Z_HEIGHT - voltage_to_mm(P10_SENSOR_V)
+
+  # 평균값 계산
+  local n = 10
+  
+  local mx = (P1_X + P2_X + P3_X + P4_X + P5_X + P6_X + P7_X + P8_X + P9_X + P10_X) / n
+  local my = (P1_Y + P2_Y + P3_Y + P4_Y + P5_Y + P6_Y + P7_Y + P8_Y + P9_Y + P10_Y) / n
+  local ml = (P1_L + P2_L + P3_L + P4_L + P5_L + P6_L + P7_L + P8_L + P9_L + P10_L) / n
+  local mz = (Z1 + Z2 + Z3 + Z4 + Z5 + Z6 + Z7 + Z8 + Z9 + Z10) / n
+  
+  # 중심값들
+  local x1 = P1_X - mx   
+  local x2 = P2_X - mx   
+  local x3 = P3_X - mx   
+  local x4 = P4_X - mx   
+  local x5 = P5_X - mx   
+  local x6 = P6_X - mx   
+  local x7 = P7_X - mx   
+  local x8 = P8_X - mx   
+  local x9 = P9_X - mx   
+  local x10 = P10_X - mx 
+
+  local y1 = P1_Y - my   
+  local y2 = P2_Y - my   
+  local y3 = P3_Y - my   
+  local y4 = P4_Y - my   
+  local y5 = P5_Y - my   
+  local y6 = P6_Y - my   
+  local y7 = P7_Y - my   
+  local y8 = P8_Y - my   
+  local y9 = P9_Y - my   
+  local y10 = P10_Y - my 
+
+  local l1 = P1_L - ml   
+  local l2 = P2_L - ml   
+  local l3 = P3_L - ml   
+  local l4 = P4_L - ml   
+  local l5 = P5_L - ml   
+  local l6 = P6_L - ml   
+  local l7 = P7_L - ml   
+  local l8 = P8_L - ml   
+  local l9 = P9_L - ml   
+  local l10 = P10_L - ml
+
+  local z1 = Z1 - mz
+  local z2 = Z2 - mz
+  local z3 = Z3 - mz
+  local z4 = Z4 - mz
+  local z5 = Z5 - mz
+  local z6 = Z6 - mz
+  local z7 = Z7 - mz
+  local z8 = Z8 - mz
+  local z9 = Z9 - mz
+  local z10 = Z10 - mz
+
+  # --- 3x3 Normal Equation 계수 ---
+  local Sxx = x1*x1 + x2*x2 + x3*x3 + x4*x4 + x5*x5 + x6*x6 + x7*x7 + x8*x8 + x9*x9 + x10*x10
+  local Syy = y1*y1 + y2*y2 + y3*y3 + y4*y4 + y5*y5 + y6*y6 + y7*y7 + y8*y8 + y9*y9 + y10*y10
+  local Sll = l1*l1 + l2*l2 + l3*l3 + l4*l4 + l5*l5 + l6*l6 + l7*l7 + l8*l8 + l9*l9 + l10*l10
+
+  local Sxy = x1*y1 + x2*y2 + x3*y3 + x4*y4 + x5*y5 + x6*y6 + x7*y7 + x8*y8 + x9*y9 + x10*y10
+  local Sxl = x1*l1 + x2*l2 + x3*l3 + x4*l4 + x5*l5 + x6*l6 + x7*l7 + x8*l8 + x9*l9 + x10*l10
+  local Syl = y1*l1 + y2*l2 + y3*l3 + y4*l4 + y5*l5 + y6*l6 + y7*l7 + y8*l8 + y9*l9 + y10*l10
+
+  local Sxz = x1*z1 + x2*z2 + x3*z3 + x4*z4 + x5*z5 + x6*z6 + x7*z7 + x8*z8 + x9*z9 + x10*z10
+  local Syz = y1*z1 + y2*z2 + y3*z3 + y4*z4 + y5*z5 + y6*z6 + y7*z7 + y8*z8 + y9*z9 + y10*z10
+  local Slz = l1*z1 + l2*z2 + l3*z3 + l4*z4 + l5*z5 + l6*z6 + l7*z7 + l8*z8 + l9*z9 + l10*z10
+
+  # --- 3x3 Cramer's Rule ---
+  local det = Sxx * (Syy * Sll - Syl * Syl)
+            - Sxy * (Sxy * Sll - Syl * Sxl)
+            + Sxl * (Sxy * Syl - Syy * Sxl)
+
+  local det_a = Sxz * (Syy * Sll - Syl * Syl) 
+              - Sxy * (Syz * Sll - Syl * Slz)
+              + Sxl * (Syz * Syl - Syy * Slz)
+
+  local det_b = Sxx * (Syz * Sll - Syl * Slz) 
+              - Sxz * (Sxy * Sll - Syl * Sxl)
+              + Sxl * (Sxy * Slz - Syz * Sxl)
+
+  local det_d = Sxx * (Syy * Slz - Syz * Syl)
+              - Sxy * (Sxy * Slz - Syz * Sxl)
+              + Sxz * (Sxy * Syl - Syy * Sxl)
+
+  local a = det_a / det
+  local b = det_b / det
+  local d = det_d / det
+
+  local c = mz - a*mx - b*my - d*ml
+
+  PLANE_A = a
+  PLANE_B = b
+  PLANE_C = c
+  PLANE_D = d
+
+  # --- Feature 생성 --- (원점 Z 계산 + 회전 벡터 계산)
+  local origin_z_mm = PLANE_A*ORIGIN_X + PLANE_B*ORIGIN_Y + PLANE_C + PLANE_D*(get_slidekit_position())
+  local rv = plane_to_rotvec(PLANE_A, PLANE_B, ORIGIN_RZ_DEG)
+
+  RESULT_FEATURE = p[ORIGIN_X/1000, ORIGIN_Y/1000, origin_z_mm/1000, rv[0], rv[1], rv[2]]
+
+  textmsg("Feature 계산 완료!")
+  textmsg("Origin Z (mm)=", origin_z_mm)
+  textmsg("Rx (rad)=", rv[0])
+  textmsg("Ry (rad)=", rv[1])
+  textmsg("Rz (rad)=", rv[2])
+  #textmsg("4Var Plane OK: a=",PLANE_A," b=",PLANE_B," c=",PLANE_C," d=",PLANE_D)
+
+  return RESULT_FEATURE
+
+end
+
+
+# ========================================
+# [7] 설정 함수
+# ========================================
+# 예제 (global l_teach_mm = 108.0)
+# global lp_p = linear_compensated_pose(lp2_p, l_teach_mm)
+
+
+def set_origin(x, y, rz_deg):
+  ORIGIN_X = x
+  ORIGIN_Y = y
+  ORIGIN_RZ_DEG = rz_deg
+end
+
+def set_origin_from_P1():
+  ORIGIN_X = P1_X
+  ORIGIN_Y = P1_Y
+end
+
+def set_tcp_height(z_mm):
+  TCP_Z_HEIGHT = z_mm
+end
+
+def set_sensor_spec(v_min, v_max, mm_min, mm_max):
+  SENSOR_V_MIN = v_min
+  SENSOR_V_MAX = v_max
+  SENSOR_MM_MIN = mm_min
+  SENSOR_MM_MAX = mm_max
+end
+
+def get_result_feature():
+  return RESULT_FEATURE
+end
+
+# ============================================================
+# 끝
+# ============================================================
+

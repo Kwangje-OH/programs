@@ -1,0 +1,34 @@
+# 1. 전역 변수 초기화 (정밀도 유지를 위해 0.00000 형태로 초기화)
+global current_voltage = 0.00000
+global current_height = 0.00000
+
+thread displacement_monitor():
+    # 센서 사양 상수 
+    local SENSOR_MIN_MM = 40.0
+    local SENSOR_MAX_MM = 200.0
+    local VOLT_RANGE = 10.0
+    
+    # 기울기 (160mm / 10V = 16.0) 
+    local slope = (SENSOR_MAX_MM - SENSOR_MIN_MM) / VOLT_RANGE
+
+    while (True):
+        # 1. AI0 전압 정밀하게 읽기 (기본적으로 float64 수준의 정밀도를 가집니다)
+        current_voltage = get_analog_in(0)
+        
+        # 2. 높이 계산 ($Voltage * 16 + 40$) 
+        # 변수 탭에서 소수점 끝까지 확인 가능하도록 대입
+        current_height = (current_voltage * slope) + SENSOR_MIN_MM
+        
+        # 3. 아날로그 출력 정밀 복제
+        # 5.22 버전에서 값의 손실을 최소화하기 위해 직접 비율 계산 후 전달
+        # AO 포트는 0.0~1.0 사이의 float을 인자로 받습니다.
+        local target_ratio = current_voltage / 10.0
+        set_analog_out(0, target_ratio)
+        
+        # 4. 실시간 동기화 (2ms) 
+        sync()
+    end
+end
+
+# 쓰레드 실행
+monitor_handler = run displacement_monitor()

@@ -1,0 +1,256 @@
+# ============================================================
+# 5점 측정 Feature 자동 계산기 v1.0
+# (최소제곱법 기반 평면 피팅)
+# ============================================================
+
+# ========================================
+# [1] 센서 스펙 설정 (0~10V = 40~200mm)
+# ========================================
+
+global SENSOR_V_MIN = 0.0
+global SENSOR_V_MAX = 10.0
+global SENSOR_MM_MIN = 40.0
+global SENSOR_MM_MAX = 200.0
+
+# ========================================
+# [2] 측정값 저장 변수
+# ========================================
+
+global TCP_Z_HEIGHT = 150.0    # mm 단위
+
+# --- P1 측정값 ---
+global P1_X = 0.0
+global P1_Y = 0.0
+global P1_SENSOR_V = 0.0
+
+# --- P2 측정값 ---
+global P2_X = 0.0
+global P2_Y = 0.0
+global P2_SENSOR_V = 0.0
+
+# --- P3 측정값 ---
+global P3_X = 0.0
+global P3_Y = 0.0
+global P3_SENSOR_V = 0.0
+
+# --- P4 측정값 ---
+global P4_X = 0.0
+global P4_Y = 0.0
+global P4_SENSOR_V = 0.0
+
+# --- P5 측정값 ---
+global P5_X = 0.0
+global P5_Y = 0.0
+global P5_SENSOR_V = 0.0
+
+# --- 원점 설정 ---
+global ORIGIN_X = 0.0
+global ORIGIN_Y = 0.0
+global ORIGIN_RZ_DEG = 0.0
+
+# --- 결과 저장 변수 ---
+global RESULT_FEATURE = p[0,0,0,0,0,0]
+
+
+# ========================================
+# [3] 센서 읽기 함수
+# ========================================
+
+def read_sensor_voltage():
+  local raw = read_input_integer_register(19)
+  return raw
+end
+
+def read_sensor_mm():
+  local v = read_sensor_voltage()
+  local mm = voltage_to_mm(v)
+  return mm
+end
+
+
+# ========================================
+# [4] 전압 → mm 변환 함수
+# ========================================
+
+def voltage_to_mm(v):
+  local mm = 0.0
+
+  if v == 99999:
+    textmsg("DIST SENSOR : --")
+    halt
+  end
+
+  mm = v / 100.0
+
+  if (mm >= SENSOR_MM_MIN) and (mm <= SENSOR_MM_MAX):
+    return mm
+  else:
+    textmsg("DIST SENSOR : --")
+    halt
+  end
+end
+
+
+# ========================================
+# [5] 포인트 측정 함수
+# ========================================
+
+def measure_P1():
+  local tcp = get_actual_tcp_pose()
+  P1_X = tcp[0] * 1000
+  P1_Y = tcp[1] * 1000
+  P1_SENSOR_V = read_sensor_voltage()
+  
+  #textmsg("P1 측정 완료: X=", P1_X)
+  #textmsg("P1 측정 완료: Y=", P1_Y)
+  #textmsg("P1 측정 완료: V=", P1_SENSOR_V)
+  textmsg("P1 측정 완료: mm=", voltage_to_mm(P1_SENSOR_V))
+end
+
+def measure_P2():
+  local tcp = get_actual_tcp_pose()
+  P2_X = tcp[0] * 1000
+  P2_Y = tcp[1] * 1000
+  P2_SENSOR_V = read_sensor_voltage()
+  
+  #textmsg("P2 측정 완료: X=", P2_X)
+  #textmsg("P2 측정 완료: Y=", P2_Y)
+  #textmsg("P2 측정 완료: V=", P2_SENSOR_V)
+  textmsg("P2 측정 완료: mm=", voltage_to_mm(P2_SENSOR_V))
+end
+
+def measure_P3():
+  local tcp = get_actual_tcp_pose()
+  P3_X = tcp[0] * 1000
+  P3_Y = tcp[1] * 1000
+  P3_SENSOR_V = read_sensor_voltage()
+  
+  #textmsg("P3 측정 완료: X=", P3_X)
+  #textmsg("P3 측정 완료: Y=", P3_Y)
+  #textmsg("P3 측정 완료: V=", P3_SENSOR_V)
+  textmsg("P3 측정 완료: mm=", voltage_to_mm(P3_SENSOR_V))
+end
+
+def measure_P4():
+  local tcp = get_actual_tcp_pose()
+  P4_X = tcp[0] * 1000
+  P4_Y = tcp[1] * 1000
+  P4_SENSOR_V = read_sensor_voltage()
+  
+  #textmsg("P4 측정 완료: X=", P4_X)
+  #textmsg("P4 측정 완료: Y=", P4_Y)
+  #textmsg("P4 측정 완료: V=", P4_SENSOR_V)
+  textmsg("P4 측정 완료: mm=", voltage_to_mm(P4_SENSOR_V))
+end
+
+def measure_P5():
+  local tcp = get_actual_tcp_pose()
+  P5_X = tcp[0] * 1000
+  P5_Y = tcp[1] * 1000
+  P5_SENSOR_V = read_sensor_voltage()
+  
+  #textmsg("P5 측정 완료: X=", P5_X)
+  #textmsg("P5 측정 완료: Y=", P5_Y)
+  #textmsg("P5 측정 완료: V=", P5_SENSOR_V)
+  textmsg("P5 측정 완료: mm=", voltage_to_mm(P5_SENSOR_V))
+end
+
+# ========================================
+# [6] Feature 계산 함수 (5점 최소제곱법)
+# ========================================
+
+def calculate_feature():
+  
+  # 전압 → 표면 Z 변환
+  local Z1 = TCP_Z_HEIGHT - voltage_to_mm(P1_SENSOR_V)
+  local Z2 = TCP_Z_HEIGHT - voltage_to_mm(P2_SENSOR_V)
+  local Z3 = TCP_Z_HEIGHT - voltage_to_mm(P3_SENSOR_V)
+  local Z4 = TCP_Z_HEIGHT - voltage_to_mm(P4_SENSOR_V)
+  local Z5 = TCP_Z_HEIGHT - voltage_to_mm(P5_SENSOR_V)
+    
+  # 최소제곱법 계수 계산
+  local n = 5
+  local sum_x = P1_X + P2_X + P3_X + P4_X + P5_X
+  local sum_y = P1_Y + P2_Y + P3_Y + P4_Y + P5_Y
+  local sum_z = Z1 + Z2 + Z3 + Z4 + Z5
+  
+  local sum_xx = P1_X*P1_X + P2_X*P2_X + P3_X*P3_X + P4_X*P4_X + P5_X*P5_X
+  local sum_yy = P1_Y*P1_Y + P2_Y*P2_Y + P3_Y*P3_Y + P4_Y*P4_Y + P5_Y*P5_Y
+  local sum_xy = P1_X*P1_Y + P2_X*P2_Y + P3_X*P3_Y + P4_X*P4_Y + P5_X*P5_Y
+  local sum_xz = P1_X*Z1 + P2_X*Z2 + P3_X*Z3 + P4_X*Z4 + P5_X*Z5
+  local sum_yz = P1_Y*Z1 + P2_Y*Z2 + P3_Y*Z3 + P4_Y*Z4 + P5_Y*Z5
+  
+  # 3x3 행렬식 계산 (Cramer's Rule)
+  local det = sum_xx * (sum_yy * n - sum_y * sum_y)
+            - sum_xy * (sum_xy * n - sum_y * sum_x)
+            + sum_x * (sum_xy * sum_y - sum_yy * sum_x)
+  
+  # 평면 계수 a, b, c 계산 (z = a*x + b*y + c)
+  local det_a = sum_xz * (sum_yy * n - sum_y * sum_y)
+              - sum_xy * (sum_yz * n - sum_y * sum_z)
+              + sum_x * (sum_yz * sum_y - sum_yy * sum_z)
+  local a = det_a / det
+  
+  local det_b = sum_xx * (sum_yz * n - sum_y * sum_z)
+              - sum_xz * (sum_xy * n - sum_y * sum_x)
+              + sum_x * (sum_xy * sum_z - sum_yz * sum_x)
+  local b = det_b / det
+  
+  local det_c = sum_xx * (sum_yy * sum_z - sum_yz * sum_y)
+              - sum_xy * (sum_xy * sum_z - sum_yz * sum_x)
+              + sum_xz * (sum_xy * sum_y - sum_yy * sum_x)
+  local c = det_c / det
+  
+  # 회전각 계산
+  local rx_rad = atan(b)
+  local ry_rad = -atan(a)
+  local rz_rad = d2r(ORIGIN_RZ_DEG)
+  
+  # 원점 Z 계산
+  local origin_z_mm = a * ORIGIN_X + b * ORIGIN_Y + c
+  
+  # 결과 저장 (mm → m)
+  RESULT_FEATURE = p[ORIGIN_X/1000, ORIGIN_Y/1000, origin_z_mm/1000, rx_rad, ry_rad, rz_rad]
+  
+  textmsg("Feature 계산 완료!")
+  textmsg("Origin Z (mm)=", origin_z_mm)
+  textmsg("Rx (deg)=", r2d(rx_rad))
+  textmsg("Ry (deg)=", r2d(ry_rad))
+  
+  return RESULT_FEATURE
+end
+
+
+# ========================================
+# [7] 설정 함수
+# ========================================
+
+def set_origin(x, y, rz_deg):
+  ORIGIN_X = x
+  ORIGIN_Y = y
+  ORIGIN_RZ_DEG = rz_deg
+end
+
+def set_origin_from_P1():
+  ORIGIN_X = P1_X
+  ORIGIN_Y = P1_Y
+end
+
+def set_tcp_height(z_mm):
+  TCP_Z_HEIGHT = z_mm
+end
+
+def set_sensor_spec(v_min, v_max, mm_min, mm_max):
+  SENSOR_V_MIN = v_min
+  SENSOR_V_MAX = v_max
+  SENSOR_MM_MIN = mm_min
+  SENSOR_MM_MAX = mm_max
+end
+
+def get_result_feature():
+  return RESULT_FEATURE
+end
+
+# ============================================================
+# 끝
+# ============================================================

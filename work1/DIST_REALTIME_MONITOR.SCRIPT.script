@@ -1,0 +1,26 @@
+global DIST_SENSOR = "--"
+
+thread displacement_sensor_thread():
+  local raw = 0
+  local value = 0.0
+
+  while True:
+    raw = read_input_integer_register(19)
+
+    if raw == 99999:
+      global DIST_SENSOR = "--"
+    else:
+      value = raw / 100.0
+
+      if (value >= 40.0) and (value <= 200.0):
+        global DIST_SENSOR = str_cat(to_str(value), " mm")
+      else:
+        global DIST_SENSOR = "--"
+      end
+    end
+
+    sync()
+  end
+end
+
+run displacement_sensor_thread()
