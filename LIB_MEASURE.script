@@ -1,0 +1,64 @@
+# ===== Plane Calc Point Data Array ===== 
+def measure_point(idx):
+    if (idx < NUM_MEASURE_POINT):
+      local tcp = get_actual_tcp_pose()
+      PX[idx] = tcp[0] * 1000
+      PY[idx] = tcp[1] * 1000
+      PZ[idx] = read_sensor_mm()
+      PSLIDE[idx] = get_slidekit_position()
+
+      if idx == NUM_MEASURE_ARRAY:
+        COEFFICIENT = (PZ[NUM_MEASURE_ARRAY] - PZ[NUM_MEASURE_ARRAY-1]) / (PSLIDE[NUM_MEASURE_ARRAY] - PSLIDE[NUM_MEASURE_ARRAY-1])
+      end
+
+      if DEBUG_FLAG == 1:
+        textmsg("===== PLANE MEASURE RESULT =====")
+        textmsg("POINT = ", idx+1)
+        textmsg("X = ", PX[idx])
+        textmsg("Y = ", PY[idx])
+        textmsg("Z = ", PZ[idx])
+        textmsg("SLIDE", PSLIDE[idx])
+      end
+    end
+end
+
+# ===== Linear Axis Compensated =====
+def linear_compensated_pose(lp_p):
+    local comp_pose = lp_p
+    comp_pose[2] = comp_pose[2] + (COEFFICIENT * - (PSLIDE[NUM_MEASURE_ARRAY] - PSLIDE[NUM_MEASURE_ARRAY-1])) / 1000.0
+    if DEBUG_FLAG == 1:
+      textmsg("===== LINEAR AXIS COMPENSATED =====")
+      textmsg("BEFORE Z Axis = ", lp_p[2])
+      textmsg("AFTER Z Axis = ", comp_pose[2])
+    end
+    return comp_pose
+end
+
+# === Home Searching Program ==== 
+def move_home_pos():
+    write_output_integer_register(18,0)
+    sleep(0.01)
+    # cmd 201 : Wobble Top / cmd 202 : Wobble Btm
+    if prev_cmd == 201 or prev_cmd == 202 :
+      move_slidekit_sync_or_aync(SLIDE_HOME, 250, 500, 500, False, True)
+      movel(pose_trans(SPK, pose_trans(p[-.000000000000, -.000000000000, -.000000000000, .000000000000, .000000000000, .000000000000], via_wob_p)), a=1.2, v=0.25)
+      movel(P_home_p, a=1.2, v=0.25)
+    # cmd3 302 :Leveling Pt1 / 303 : Leveling Pt2 / 304 : Leveling Pt3 / 305 : Leveling Pt4 -> Auto Run Sequence
+    elif prev_cmd == 302 or prev_cmd == 303 or prev_cmd == 304 or prev_cmd == 305:
+      move_slidekit_sync_or_aync(SLIDE_HOME, 500, 500, 500, False, True)
+      movel(lev_via_p, a=1.2, v=0.25)
+      movel(P_home_p, a=1.2, v=0.25)
+    # cmd3 302 :Leveling Pt1 / 303 : Leveling Pt2 / 304 : Leveling Pt3 / 305 : Leveling Pt4 -> individual Sequence
+    elif prev_cmd == 321 or prev_cmd == 322 or prev_cmd == 323 or prev_cmd == 324: 
+      move_slidekit_sync_or_aync(SLIDE_HOME, 500, 500, 500, False, True)
+      movel(lev_via_p, a=1.2, v=0.25)
+      movel(P_home_p, a=1.2, v=0.25)
+    else:
+      # Slide Kit Home Position Safety PrevCommand
+      move_slidekit_sync_or_aync(SLIDE_HOME, 250, 500, 500, False, True)
+      # Robot Home Position
+      movel(P_home_p, a=1.2, v=0.25)
+    end
+    write_output_integer_register(18,1)
+    sleep(0.5)
+end

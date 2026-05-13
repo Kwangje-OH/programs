@@ -1,0 +1,26 @@
+# ==== Read Sensor Data (register 19) ====
+def read_sensor_data():
+    local distance = read_input_integer_register(19)
+    return distance
+end
+
+# ==== read sensor data convert mm ====
+def read_sensor_mm():
+    local dist = read_sensor_data()
+    local snesor_mm_min = 40.0
+    local sensor_mm_max = 200.0
+    local mm = 0.0
+    # Sensor Distance Error
+    if dist == 99999:
+      textmsg("DIST SENSOR : --")
+      halt
+    end
+    mm = dist / 100.0
+    if (mm >= snesor_mm_min) and (mm <= sensor_mm_max):
+      return mm
+    end
+    else:
+      textmsg("DIST SENSOR : --")
+      halt
+    end
+end

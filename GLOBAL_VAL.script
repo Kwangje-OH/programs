@@ -1,0 +1,17 @@
+# ==== HOME SLIDE DIST ====
+global SLIDE_HOME = 407
+
+# ==== PLANE MASURE POINT ====
+global NUM_MEASURE_POINT = 6
+global NUM_MEASURE_ARRAY = 5
+
+# ==== PLANE POSITION BUFFER ====
+global PX = [0,0,0,0,0,0]
+global PY = [0,0,0,0,0,0]
+global PZ = [0,0,0,0,0,0]
+global PSLIDE = [0,0,0,0,0,0]
+
+# === PLANE RESUT ====
+global WORK_PLANE = p[0,0,0,0,0,0]
+
+

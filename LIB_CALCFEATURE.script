@@ -1,0 +1,164 @@
+# ==== Rotation vector Calc ====
+def clamp(v, vmin, vmax):
+    if (v < vmin):
+        return vmin
+    end
+    if (v > vmax):
+        return vmax
+    end
+        return v
+end
+
+def vec_dot(a, b):
+    return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]
+end
+
+def vec_cross(a, b):
+    return [a[1]*b[2] - a[2]*b[1],
+            a[2]*b[0] - a[0]*b[2],
+            a[0]*b[1] - a[1]*b[0]]
+end
+
+def vec_norm(v):
+    return sqrt(v[0]*v[0] + v[1]*v[1] + v[2]*v[2])
+end
+
+def vec_normalize(v):
+    local n = vec_norm(v)
+    if (n < 0.000000001):
+    return [0.0, 0.0, 0.0]
+    end
+    return [v[0]/n, v[1]/n, v[2]/n]
+end
+
+def deg2rad(d):
+    return d * PI / 180.0
+end
+
+def rad2deg(r):
+    return r * 180.0 / PI
+end
+
+def rotmat_to_rotvec(r11, r12, r13, r21, r22, r23, r31, r32, r33):
+    local trace = r11 + r22 + r33
+    local cos_theta = clamp((trace - 1.0) / 2.0, -1.0, 1.0)
+    local theta = acos(cos_theta)
+    if (sqrt(theta*theta) < 0.000001):
+        return [0.0, 0.0, 0.0]
+    end
+    if (sqrt((PI - theta)*(PI - theta)) < 0.0001):
+        local xx = sqrt(clamp((r11 + 1.0) / 2.0, 0.0, 1.0))
+        local yy = sqrt(clamp((r22 + 1.0) / 2.0, 0.0, 1.0))
+        local zz = sqrt(clamp((r33 + 1.0) / 2.0, 0.0, 1.0))
+        if (r21 - r12 < 0.0):
+            zz = -zz
+        end
+        if (r13 - r31 < 0.0):
+            yy = -yy
+        end
+        if (r32 - r23 < 0.0):
+            xx = -xx
+        end
+        return [theta * xx, theta * yy, theta * zz]
+    end
+    local s = 2.0 * sin(theta)
+    local kx = (r32 - r23) / s
+    local ky = (r13 - r31) / s
+    local kz = (r21 - r12) / s
+    return [theta * kx, theta * ky, theta * kz]
+end
+
+def plane_to_rotvec(a, b, yaw_deg):
+    local z_axis = vec_normalize([-a, -b, 1.0])
+    local yaw = deg2rad(yaw_deg)
+    local x_ref = [cos(yaw), sin(yaw), 0.0]
+    local dot_xn = vec_dot(x_ref, z_axis)
+    local x_proj = [x_ref[0] - dot_xn*z_axis[0],
+                    x_ref[1] - dot_xn*z_axis[1],
+                    x_ref[2] - dot_xn*z_axis[2]]
+
+    if (vec_norm(x_proj) < 0.000001):
+        local y_ref = [0.0, 1.0, 0.0]
+        local dot_yn = vec_dot(y_ref, z_axis)
+        x_proj = [y_ref[0] - dot_yn*z_axis[0],
+                    y_ref[1] - dot_yn*z_axis[1],
+                    y_ref[2] - dot_yn*z_axis[2]]
+    end
+
+    local x_axis = vec_normalize(x_proj)
+    local y_axis = vec_normalize(vec_cross(z_axis, x_axis))
+    local r11 = x_axis[0]
+    local r12 = y_axis[0]
+    local r13 = z_axis[0]
+    local r21 = x_axis[1]
+    local r22 = y_axis[1]
+    local r23 = z_axis[1]
+    local r31 = x_axis[2]
+    local r32 = y_axis[2]
+    local r33 = z_axis[2]
+
+    return rotmat_to_rotvec(r11, r12, r13, r21, r22, r23, r31, r32, r33)
+end
+
+# ==== Caculate Plane feature ====
+def calculate_feature():
+    # 최소제곱법 계수 계산
+    local n = NUM_MEASURE_ARRAY
+    local sum_x = PX[0] + PX[1] + PX[2] + PX[3] + PX[4]
+    local sum_y = PY[0] + PY[1] + PY[2] + PY[3] + PY[4]
+    local sum_z = PZ[0] + PZ[1] + PZ[2] + PZ[3] + PZ[4]
+    local sum_xx = PX[0]*PX[0] + PX[1]*PX[1] + PX[2]*PX[2] + PX[3]*PX[3] + PX[4]*PX[4]
+    local sum_yy = PY[0]*PY[0] + PY[1]*PY[1] + PY[2]*PY[2] + PY[3]*PY[3] + PY[4]*PY[4]
+    local sum_xy = PX[0]*PY[0] + PX[1]*PY[1] + PX[2]*PY[2] + PX[3]*PY[3] + PX[4]*PY[4]
+    local sum_xz = PX[0]*PZ[0] + PX[1]*PZ[1] + PX[2]*PZ[2] + PX[3]*PZ[3] + PX[4]*PZ[4]
+    local sum_yz = PY[0]*PZ[0] + PY[1]*PZ[1] + PY[2]*PZ[2] + PY[3]*PZ[3] + PY[4]*PZ[4]
+
+    # 3x3 행렬식 계산 (Cramer's Rule)
+    local det = sum_xx * (sum_yy * n - sum_y * sum_y)
+                - sum_xy * (sum_xy * n - sum_y * sum_x)
+                + sum_x * (sum_xy * sum_y - sum_yy * sum_x)
+    # 평면 계수 a, b, c 계산 (z = a*x + b*y + c)
+    local det_a = sum_xz * (sum_yy * n - sum_y * sum_y)
+                - sum_xy * (sum_yz * n - sum_y * sum_z)
+                + sum_x * (sum_yz * sum_y - sum_yy * sum_z)
+    local a = det_a / det
+    local det_b = sum_xx * (sum_yz * n - sum_y * sum_z)
+                - sum_xz * (sum_xy * n - sum_y * sum_x)
+                + sum_x * (sum_xy * sum_z - sum_yz * sum_x)
+    local b = det_b / det
+    local det_c = sum_xx * (sum_yy * sum_z - sum_yz * sum_y)
+                - sum_xy * (sum_xy * sum_z - sum_yz * sum_x)
+                + sum_xz * (sum_xy * sum_y - sum_yy * sum_x)
+    local c = det_c / det
+
+    # Rotation Vector 계산
+    local rv = plane_to_rotvec(a, b, 0)
+    # 최종 보정 Plane 계산
+    WORK_PLANE = p[0, 0, 0, rv[0], rv[1], rv[2]]
+    if DEBUG_FLAG == 1 :
+        textmsg("Rx (deg)=", r2d(rv[0]))
+        textmsg("Ry (deg)=", r2d(rv[1]))
+    end
+end
+
+#local i = 0
+#local sum_x = 0
+#local sum_y = 0
+#local sum_z = 0
+#local sum_xx = 0
+#local sum_yy = 0
+#local sum_xy = 0
+#local sum_xz = 0
+#local sum_yz = 0
+#while i < n:
+#    sum_x = sum_x + PX[i]
+#    sum_y = sum_y + PY[i]
+#    sum_z = sum_z + PZ[i]
+#    sum_xx = sum_xx + PX[i]*PX[i]
+#    sum_yy = sum_yy + PY[i]*PY[i]
+#    sum_xy = sum_xy + PX[i]*PY[i]
+#    sum_xz = sum_xz + PX[i]*PZ[i]
+#    sum_yz = sum_yz + PY[i]*PZ[i]
+#    i = i + 1
+#end
+
